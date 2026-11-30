@@ -1,0 +1,312 @@
+#admin-more-close[hidden]{display:none!important}
+
+#admin-more-sheet>button,#admin-more-sheet>a{display:flex;align-items:center;width:100%;min-height:48px;padding:10px 16px;border:0;border-radius:10px;background:#142b60;color:#fff;text-decoration:none;font:inherit;text-align:left;box-sizing:border-box}
+#admin-more-sheet>button:focus-visible,#admin-more-sheet>a:focus-visible{outline:3px solid #f4d34d;outline-offset:2px}
+/* Same placement as the participant app close button (#ldv-menu-close). */
+#admin-more-close{position:fixed;top:16px;bottom:auto;right:16px;left:auto;z-index:1003}
+#admin-more-sheet .admin-menu-separator{width:100%;margin:4px 0;border:0;border-top:1px solid #cbd5e1}
+#admin-more-sheet small{display:block;font-size:.8125rem}
+
+#ldv-pane-settings[data-mode="notices"] > :not(#notice-panel),
+#ldv-pane-settings:not([data-mode="notices"]) > #notice-panel {display:none!important}
+.admin-editor .admin-card {border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin:12px 0;background:white}
+.admin-editor .admin-card-heading {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.admin-editor textarea {width:100%;box-sizing:border-box}
+.admin-action {display:inline-flex;align-items:center;justify-content:center;gap:.45em;max-width:100%;margin:4px;vertical-align:middle}
+.admin-action svg {width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+body #ldv-admin-app-return,
+body:not(.ldv-admin-auth):has(#panel:not(.hidden)) #ldv-admin-app-return {z-index:5;pointer-events:auto}
+.admin-version {text-align:center;font-size:.75rem;margin:8px 0 12px;opacity:.75}
+.admin-editor [hidden] {display:none!important}
+
+#ldv-pane-settings[data-mode="program"] > :not(#program-panel),
+#ldv-pane-settings:not([data-mode="program"]) > #program-panel {display:none!important}
+.admin-icon-defs {position:absolute;width:0;height:0;overflow:hidden}
+
+/* Isolate travel information from trip settings and other editors. */
+#ldv-pane-settings[data-mode="travel"] > :not(#itinerary-editor),
+#ldv-pane-settings:not([data-mode="travel"]) > #itinerary-editor {display:none!important}
+
+#ldv-pane-settings[data-mode="trips"] > :not(#trip-list-card):not(#create-trip-section):not(#trip-copy-section):not(#historical-trip-section):not(#trip-files-card):not(.admin-icon-defs),
+#ldv-pane-settings[data-mode="access"] > :not(.access-control):not(#access-period):not(.admin-icon-defs),
+#ldv-pane-settings:not([data-mode="trips"]) > :is(#trip-list-card,#create-trip-section,#trip-copy-section,#historical-trip-section,#trip-files-card) {display:none!important}
+#ldv-pane-settings[data-mode="trips"] .admin-card {background:white;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0}
+#ldv-pane-settings[data-mode="trips"] :is(#create-trip-section,#trip-copy-section,#historical-trip-section) {margin:16px 0}
+
+/* Overview: functions that are not built yet stay visibly marked. */
+#ldv-pane-overview .ldv-admin-tile-pending{opacity:.85;border-style:dashed}
+#ldv-pane-overview .ldv-admin-tile-pending .ldv-admin-tile-meta{display:block!important;margin-top:auto;color:var(--yellow);font-weight:600}
+
+/* Participant filters and compact rows */
+#participants-section .ldv-person-filter{border:0;padding:0;margin:0;width:100%;min-width:0}
+#participants-section .ldv-person-filter-options{display:flex;flex-wrap:wrap;gap:8px}
+#participants-section .ldv-person-filter-options label{position:relative;display:inline-flex;margin:0;cursor:pointer}
+#participants-section .ldv-person-filter-options input{position:absolute;opacity:0;width:1px;height:1px}
+#participants-section .ldv-person-filter-options span{display:block;border:1px solid #152b55;border-radius:8px;padding:9px 12px;color:#152b55;background:white;font-size:15px}
+#participants-section .ldv-person-filter-options input:checked+span{background:#152b55;color:white}
+#participants-section .ldv-person-filter-options input:focus-visible+span{outline:3px solid #b88712;outline-offset:2px}
+#participants-section #people-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#participants-section #people-list .person-row{display:flex;align-items:center;gap:8px;padding:8px 0;margin:0;border-bottom:1px solid #d4dce5;min-height:48px}
+#participants-section .person-row .avatar{width:38px;height:38px;flex:0 0 38px;margin:0}
+#participants-section .person-row .ldv-person-name{flex:1;min-width:0;overflow-wrap:anywhere}
+#participants-section .person-row .edit-person{flex:0 0 44px;width:44px;min-height:44px;padding:6px;margin:0 0 0 auto}
+#participants-section .person-row .ldv-person-note{max-width:25%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#participants-section .person-row :is(.person-deposit,.person-note-button){flex:0 0 36px;width:36px;min-height:44px;padding:4px;margin:0;font-size:21px;justify-content:center}
+#participants-section .person-deposit[aria-pressed="true"]{color:#16723b;background:#e6f5eb}
+#participants-section .person-note-button[data-has-note="true"]{color:#785600;background:#fff2c6}
+#participants-section .person-visits{flex:0 0 26px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+@media(max-width:480px){#participants-section #people-list .person-row{gap:4px}#participants-section .person-row .ldv-person-name{font-size:15px}#participants-section .person-row .avatar{width:30px;height:30px;flex-basis:30px}}
+
+/* Viktiga meddelanden: texten visas som i deltagarappen (ldv-notice-<nivå>). */
+#notice-panel .notice-card,#notice-panel .notice-editor{display:grid;gap:12px}
+.admin-editor .admin-status{display:inline-flex;align-items:center;gap:6px;justify-self:start;margin:0;padding:3px 12px 3px 8px;border:1px solid;border-radius:999px;font-size:.875rem;font-weight:600}
+.admin-editor .admin-status svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.admin-editor .admin-status[data-state=published]{color:#166534;background:#ecfdf3}
+.admin-editor .admin-status[data-state=draft]{color:#334155;background:#f1f5f9}
+.admin-editor .admin-status[data-state=changed]{color:#7a4b00;background:#fff7d6}
+#notice-panel .notice-version{display:grid;gap:4px}
+#notice-panel .notice-version-label{margin:0;font-size:.8125rem;font-weight:600;color:var(--slate)}
+#notice-panel .ldv-notice p{white-space:pre-line}
+#notice-panel .notice-unpublished{outline:2px dashed var(--slate);outline-offset:3px}
+.admin-editor .admin-card-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #e2e8f0}
+.admin-editor .admin-card-actions .admin-action{margin:0;flex:1 1 auto}
+.admin-editor .admin-card-actions [hidden]{display:none}
+.admin-editor .admin-action-danger{margin-left:auto;color:#B42318;border-color:#B42318}
+#notice-panel .notice-editor h2{margin:0;font-size:1.25rem}
+#notice-panel .notice-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:8px;border:0;padding:0;margin:0;min-inline-size:0}
+#notice-panel .notice-levels legend{font-weight:700;margin-bottom:8px;padding:0}
+#notice-panel .notice-levels label{position:relative;display:flex;margin:0;cursor:pointer}
+#notice-panel .notice-levels input{position:absolute;opacity:0;width:1px;height:1px}
+#notice-panel .notice-level-option{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 12px;border:1px solid var(--slate);border-radius:8px;background:white;color:var(--ink)}
+#notice-panel .notice-level-option::before{content:'';width:14px;height:14px;flex:none;border-radius:50%;border:1px solid var(--slate);background:var(--paper)}
+#notice-panel .notice-level-option[data-level=change]::before{background:var(--yellow);border-color:#9a7b00}
+#notice-panel .notice-level-option[data-level=important]::before{background:var(--navy);border-color:var(--navy)}
+#notice-panel .notice-level-option[data-level=urgent]::before{background:#B42318;border-color:#B42318}
+#notice-panel .notice-levels input:checked+.notice-level-option{font-weight:700;border-width:2px;border-color:var(--navy)}
+#notice-panel .notice-levels input:checked+[data-level=change]{background:var(--yellow);color:var(--navy)}
+#notice-panel .notice-levels input:checked+[data-level=important]{background:var(--navy);color:white}
+#notice-panel .notice-levels input:checked+[data-level=important]::before{border-color:white}
+#notice-panel .notice-levels input:checked+[data-level=urgent]{background:#B42318;color:white;border-color:#B42318}
+#notice-panel .notice-levels input:checked+[data-level=urgent]::before{border-color:white}
+#notice-panel .notice-levels input:focus-visible+.notice-level-option{outline:3px solid #b88712;outline-offset:2px}
+#notice-panel .notice-input{display:grid;gap:6px;--notice-focus:var(--navy)}
+#notice-panel .notice-input:is(.ldv-notice-important,.ldv-notice-urgent){--notice-focus:var(--yellow)}
+#notice-panel .notice-input textarea{width:100%;min-height:7rem;margin:0;padding:8px 10px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;caret-color:currentColor;font:inherit;resize:vertical}
+#notice-panel .notice-input textarea:focus{outline:3px solid var(--notice-focus);outline-offset:2px}
+#notice-panel .notice-input:is(.ldv-notice-important,.ldv-notice-urgent) textarea::selection{background:white;color:var(--navy)}
+#notice-panel .notice-count{margin:-4px 0 0;font-size:.8125rem;color:var(--slate)}
+
+
+/* Sidrubriken ligger som H1 direkt under hero. */
+#admin-view-title{margin:20px 0 8px}
+/* Reseinformation: H1 ersätter dragspelsrubriken, och redigeringen är alltid öppen i vyn. */
+#ldv-pane-settings[data-mode="travel"] #itinerary-editor > summary{display:none}
+
+/* Rubriknivåer: H2 för sektioner under sidans H1 och H3 för underrubriker.
+   Storlekarna är desamma som före bytet från H3 och H4. */
+.ldv-overview-group h2{color:#142b60;margin:0 0 .65rem;font-size:1.2rem}
+@media(max-width:600px){#ldv-pane-overview .ldv-overview-group h2{margin-bottom:6px}}
+:is(#trip-list-card,#create-trip-section,#trip-files-card,#ldv-pane-profile-views,#ldv-pane-zoo,#rooms-list,#view-overlay,#profile-overlay,#room-overlay,#admin-photo-dialog) h2{font-size:22px}
+:is(#ldv-pane-profile-views,#profile-overlay,#view-overlay) h3{font-size:1em}
+
+/* Veckoprogram */
+.admin-editor .admin-status[hidden]{display:none}
+#program-panel .program-summary,#program-panel .program-day,#program-panel .program-edit{display:grid;gap:10px}
+#program-panel .program-summary p{margin:0}
+#program-panel .program-day h2,#program-panel .program-edit h2{margin:0;font-size:1.25rem}
+#program-panel .program-date{margin:-6px 0 0;color:var(--slate);font-size:.9375rem}
+#program-panel .program-items{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#program-panel .program-items li{display:grid;grid-template-columns:3.5rem 1fr;gap:8px}
+#program-panel .program-edit label{display:grid;gap:4px;margin:0}
+#program-panel .program-activities{border:0;margin:0;padding:0;min-inline-size:0;display:grid;gap:8px}
+#program-panel .program-activities legend{font-weight:700;padding:0;margin-bottom:4px}
+#program-panel .activity-head{display:grid;grid-template-columns:5.5rem 1fr;gap:8px;font-size:.875rem;font-weight:600;color:var(--slate)}
+#program-panel [data-activities]{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#program-panel .activity-row{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:6px 8px;align-items:center;padding-bottom:10px;border-bottom:1px solid #e2e8f0}
+#program-panel .activity-row input{width:100%;margin:0}
+#program-panel .activity-tools{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px}
+#program-panel .admin-icon-button{width:44px;min-width:44px;min-height:44px;padding:0;margin:0}
+#program-panel .admin-icon-button svg{width:20px;height:20px}
+#program-panel .admin-icon-button:disabled{opacity:.4}
+@media(min-width:700px){#program-panel .activity-row{grid-template-columns:5.5rem minmax(0,1fr) auto;padding-bottom:0;border-bottom:0}#program-panel .activity-tools{grid-column:auto}}
+
+
+/* Reseinformation */
+#travel-panel .travel-summary,#travel-panel .travel-section{display:grid;gap:10px}
+#travel-panel .travel-summary p{margin:0}
+#travel-panel .travel-section h2{margin:0;font-size:1.25rem}
+#travel-panel .travel-source{justify-self:start;margin:0;padding:2px 10px;border-radius:999px;font-size:.8125rem;font-weight:600}
+#travel-panel .travel-source[data-source=own]{color:#14532d;background:#ecfdf3;border:1px solid #166534}
+#travel-panel .travel-source[data-source=default]{color:#334155;background:#f1f5f9;border:1px solid #64748b}
+#travel-panel .travel-fields{display:grid;gap:10px}
+#travel-panel .travel-fields label{display:grid;gap:4px;margin:0}
+#travel-panel .travel-fields :is(input,textarea){width:100%;margin:0}
+#travel-panel .travel-fields[hidden]{display:none}
+#travel-panel .travel-preview-label{margin:4px 0 -4px;font-size:.8125rem;font-weight:600;color:var(--slate)}
+#travel-panel .travel-card{margin:0}
+#travel-panel .travel-card p{white-space:normal}
+#travel-panel :is(.travel-route,.travel-times){flex-wrap:wrap}
+
+/* Rum */
+#rooms-section .rooms-publication,#rooms-section .room-group{display:grid;gap:8px}
+#rooms-section .rooms-publication h2{margin:0;font-size:1.25rem}
+#rooms-section .rooms-publication p{margin:0}
+#rooms-section #rooms-publish-status:empty{display:none}
+#rooms-section #rooms-pair-preview{margin:8px 0 0;padding-left:1.25em}
+#rooms-section .rooms-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+#rooms-section .rooms-stats>div{background:white;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px}
+#rooms-section .rooms-stats dt{font-size:.8125rem;color:var(--slate)}
+#rooms-section .rooms-stats dd{margin:2px 0 0;font-size:1.25rem;font-weight:700;color:var(--navy)}
+#rooms-section .room-group h2{margin:0;font-size:1.2rem}
+#rooms-section .room-count{font-family:"DM Sans",sans-serif;font-size:.875rem;font-weight:400;color:var(--slate)}
+#rooms-section .room-group-todo{border-color:#b88712;border-left:4px solid var(--yellow)}
+#rooms-section .room-entry{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #e2e8f0}
+#rooms-section .room-entry .room-avatar{width:38px;height:38px;margin:0}
+#rooms-section .room-person{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+#rooms-section .room-note{color:#7a4b00;font-size:.8125rem}
+#rooms-section .room-edit{margin:0;min-height:44px}
+#room-editor .room-pair{margin:12px 0 0}
+#room-editor .room-pair label{display:flex;align-items:center;gap:8px;font-weight:600}
+#room-editor .room-pair input{width:20px;height:20px;margin:0;accent-color:var(--navy)}
+#room-editor .room-pair p{margin:4px 0 0}
+#room-editor .room-warning{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#fff7d6;color:#7a4b00}
+#room-editor .admin-card-actions{margin-top:16px}
+#room-editor .room-pair[hidden],#room-editor .room-warning[hidden]{display:none}
+@media(max-width:380px){#rooms-section .rooms-stats{grid-template-columns:1fr}}
+
+/* Resor */
+#ldv-pane-settings .trip-list{list-style:none;margin:12px 0 0;padding:0;display:grid}
+#ldv-pane-settings .trip-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid #e2e8f0}
+#ldv-pane-settings .trip-row[aria-current]{background:#f1f5fb;margin:0 -16px;padding:10px 16px;border-left:4px solid var(--yellow)}
+#ldv-pane-settings .trip-name{font-weight:700;color:var(--navy);overflow-wrap:anywhere}
+#ldv-pane-settings .trip-name:focus{outline:3px solid #b88712;outline-offset:2px}
+#ldv-pane-settings .trip-badges{grid-column:1;display:flex;flex-wrap:wrap;gap:6px}
+#ldv-pane-settings .trip-badges:not(:has(:not([hidden]))){display:none}
+#ldv-pane-settings .trip-badge{padding:2px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;border:1px solid}
+#ldv-pane-settings .trip-badge[hidden]{display:none}
+#ldv-pane-settings .trip-badge-live{color:#166534;background:#ecfdf3}
+#ldv-pane-settings .trip-badge-selected{color:var(--navy);background:#fff7d6;border-color:#b88712}
+#ldv-pane-settings .trip-row button{grid-column:2;grid-row:1/span 2;margin:0}
+#ldv-pane-settings .trip-row button[hidden]{display:none}
+#ldv-pane-settings #trip-list-status:empty{display:none}
+#ldv-pane-settings #trip-list-card h2,#ldv-pane-settings #create-trip-section h2{margin:0 0 8px}
+#ldv-pane-settings .trip-tool>summary{font-weight:700}
+#create-people .people-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+#create-people .people-tools .admin-action{margin:0}
+#create-people #create-count{font-size:.875rem;color:var(--slate)}
+
+
+/* Deltagare: rubrikrad, växel för Med och ikonknappar */
+#participants-section .ldv-search-above-list{margin-bottom:12px}
+#participants-section .person-head{display:flex;align-items:end;gap:8px;padding:12px 0 4px;border-bottom:1px solid #94a3b8;font-size:.75rem;font-weight:600;color:var(--slate)}
+#participants-section .person-head>span{flex:0 0 44px;text-align:center}
+#participants-section .person-head>.person-head-toggle{flex-basis:48px}
+#participants-section .person-head>.person-head-name{flex:1;text-align:left;padding-left:46px}
+#participants-section .person-head-short{display:none}
+@media(max-width:480px){#participants-section .person-head{gap:4px}#participants-section .person-head-long{display:none}#participants-section .person-head-short{display:inline}#participants-section .person-head>.person-head-name{padding-left:34px}}
+#participants-section .person-toggle{position:relative;flex:0 0 48px;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;cursor:pointer}
+#participants-section .person-toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#participants-section .person-toggle .access-track{position:relative;width:40px;height:24px;border-radius:12px;background:#94a3b8;transition:background .15s}
+#participants-section .person-toggle .access-track::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white;transition:transform .15s}
+#participants-section .person-toggle input:checked+.access-track{background:#16723b}
+#participants-section .person-toggle input:checked+.access-track::after{transform:translateX(16px)}
+#participants-section .person-toggle input:focus-visible+.access-track{outline:3px solid #b88712;outline-offset:2px}
+#participants-section .person-toggle input:disabled+.access-track{opacity:.5}
+@media(prefers-reduced-motion:reduce){#participants-section .person-toggle .access-track,#participants-section .person-toggle .access-track::after{transition:none}}
+#participants-section .person-row :is(.person-deposit,.person-note-button){flex:0 0 44px;width:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:white;color:var(--slate);border:1px solid #cbd5e1}
+#participants-section .person-row :is(.person-deposit,.person-note-button) svg{width:24px;height:24px}
+#participants-section .person-deposit[aria-pressed="true"]{color:#16723b;background:#e6f5eb;border-color:#16723b}
+#participants-section .person-deposit:disabled{opacity:.4}
+#participants-section .person-note-button[data-has-note="true"]{color:#785600;background:#fff2c6;border-color:#b88712}
+
+/* Radera person: avskild och tydlig */
+#profile-overlay .profile-danger{margin-top:24px;padding:16px;border:2px solid #B42318;border-radius:12px;background:#fef3f2}
+#profile-overlay .profile-danger h3{margin:0 0 8px;color:#B42318;font-size:1.1rem}
+#profile-overlay .profile-danger p{margin:0 0 8px}
+#profile-overlay .profile-danger .danger{margin-top:4px;width:100%}
+#room-editor .room-members{margin:8px 0 0}
+
+/* Åtkomst till appen */
+#ldv-pane-settings #access-status-card,#ldv-pane-settings #access-period{display:grid;gap:10px;margin:16px 0}
+#ldv-pane-settings #access-status-card h2,#ldv-pane-settings #access-period h2{margin:0;font-size:1.25rem}
+#ldv-pane-settings #state{margin:0;font-size:1.0625rem;color:var(--ink)}
+#ldv-pane-settings .access-switch{display:flex;align-items:center;gap:12px;min-height:48px;padding-top:12px;border-top:1px solid #e2e8f0;cursor:pointer;position:relative}
+#ldv-pane-settings .access-switch input{position:absolute;opacity:0;width:52px;height:44px;margin:0;cursor:pointer}
+#ldv-pane-settings .access-switch .access-track{position:relative;flex:none;width:48px;height:28px;border-radius:14px;background:#94a3b8;transition:background .15s}
+#ldv-pane-settings .access-switch .access-track::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:white;transition:transform .15s}
+#ldv-pane-settings .access-switch input:checked+.access-track{background:#16723b}
+#ldv-pane-settings .access-switch input:checked+.access-track::after{transform:translateX(20px)}
+#ldv-pane-settings .access-switch input:focus-visible+.access-track{outline:3px solid #b88712;outline-offset:2px}
+#ldv-pane-settings .access-switch input:disabled+.access-track{opacity:.5}
+#ldv-pane-settings .access-switch-text{display:grid;gap:2px}
+#ldv-pane-settings .access-switch-text small{color:var(--slate);font-size:.875rem}
+@media(prefers-reduced-motion:reduce){#ldv-pane-settings .access-switch .access-track,#ldv-pane-settings .access-switch .access-track::after{transition:none}}
+#access-period form{display:grid;gap:12px}
+#access-period form p{margin:0}
+#access-period .period-summary:empty{display:none}
+#access-period .period-summary{padding:10px 12px;border-radius:10px;background:#eef2f8;color:var(--navy);font-weight:600}
+#access-period .period-field{display:grid;gap:4px;margin:0}
+#access-period .period-field input{width:100%;margin:0}
+#access-period .period-field input[aria-invalid]{border-color:#B42318;outline-color:#B42318}
+#access-period .field-hint{color:var(--slate);font-size:.8125rem}
+#access-period .field-error{color:#B42318;font-size:.875rem;font-weight:600}
+#access-period .field-error[hidden],#access-period #period-reload[hidden]{display:none}
+#access-period #period-status:empty{display:none}
+#ldv-pane-settings :is(#access-status-card,#access-period){border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:white}
+/* Who is Who in the Zoo */
+#ldv-pane-zoo .admin-card h2{margin:0 0 10px}
+#ldv-pane-zoo .admin-status{margin-bottom:8px}
+#ldv-pane-zoo a.admin-action{text-decoration:none}
+.zoo-facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:12px 0}
+.zoo-facts dt{font-weight:600}
+.zoo-facts dd{margin:0}
+.zoo-rounds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zoo-rounds li{display:grid;gap:2px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px}
+.zoo-rounds li[data-state=locked]{color:#475569;border-style:dashed}
+.zoo-table-wrap{overflow-x:auto}
+.zoo-table{width:100%;border-collapse:collapse}
+.zoo-table th,.zoo-table td{padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+.zoo-table td small{display:block;color:#475569}
+.zoo-table[hidden]{display:none}
+.zoo-names{columns:2 14em;margin:0;padding-left:1.2em}
+/* Statistik */
+#ldv-pane-profile-views .admin-card h2{margin:0 0 10px}
+#ldv-pane-profile-views h3{margin:16px 0 8px}
+.stats-summary{display:grid;grid-template-columns:minmax(0,max-content) max-content;gap:4px 16px;margin:12px 0}
+.stats-summary dt{font-weight:600}
+.stats-summary dd{margin:0}
+.stats-table-wrap{overflow-x:auto;margin-bottom:12px}
+.stats-table{width:100%;border-collapse:collapse;min-width:560px}
+.stats-table th,.stats-table td{padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;font-weight:400}
+.stats-table thead th{font-weight:600}
+.stats-table tbody th{font-weight:600}
+.stats-table td[data-value=false]{color:#B42318}
+.stats-table[hidden]{display:none}
+#ldv-pane-profile-views .profile-views-toolbar{display:flex;align-items:center;gap:12px}
+#ldv-pane-profile-views .profile-views-toolbar .stats-month-button{flex:none;width:44px;min-width:44px;min-height:44px;margin:0;padding:0}
+#ldv-pane-profile-views .profile-views-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0;text-align:center;font-size:.875rem}
+#ldv-pane-profile-views .profile-views-calendar button{display:grid;justify-items:center;gap:0;width:auto;min-width:0;min-height:44px;padding:4px 0;border:1px solid #e2e8f0;border-radius:8px;background:white;color:var(--navy);text-align:center;font-size:.875rem}
+#ldv-pane-profile-views .profile-views-calendar button span{font-size:.75rem;color:#475569}
+#ldv-pane-profile-views .profile-views-calendar button[aria-pressed=true]{background:var(--navy);color:white}
+#ldv-pane-profile-views .profile-views-calendar button[aria-pressed=true] span{color:white}
+/* Översikt: status bara när något behöver göras */
+#ldv-pane-overview .ldv-admin-tile-status{display:inline-block;justify-self:start;align-self:start;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--yellow);color:#142b60;font-size:.8125rem;font-weight:600;line-height:1.4}
+#ldv-pane-overview .ldv-admin-tile-status[hidden]{display:none}
+.ldv-overview-note{margin:0 0 12px;padding:10px 12px;border:1px solid #f0c64a;border-radius:10px;background:#fff7d6;color:#5c3d00}
+.ldv-overview-note[hidden]{display:none}
+/* Om admin */
+#admin-about-dialog{width:min(100% - 32px,480px);padding:20px;border:1px solid #cbd5e1;border-radius:12px}
+#admin-about-dialog::backdrop{background:rgb(15 23 42/.45)}
+#admin-about-dialog h2{margin:0 0 12px;font-size:22px}
+.admin-about-facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0 0 12px}
+.admin-about-facts dt{font-weight:600}
+.admin-about-facts dd{margin:0;overflow-wrap:anywhere}
+#admin-about-dialog a.admin-action{text-decoration:none}
+/* Dubblettkontroll under Deltagare */
+#duplicates-card{background:white;border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin:16px 0}
+#duplicates-card>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#duplicates-card[open]>summary{margin-bottom:8px}
+#duplicates-card #duplicates-scan{margin:8px 0}
+#ldv-pane-overview .ldv-admin-tile-status[data-state=error]{background:#fff;color:#8a1c12;outline:2px solid #fecaca}

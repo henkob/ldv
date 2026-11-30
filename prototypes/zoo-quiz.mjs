@@ -44,8 +44,6 @@ export function mountZooGame(client, root) {
       && viewport.scale === 1 && Math.max(openViewportHeight, window.innerHeight) - viewport.height > 100;
     dialog.toggleAttribute('data-keyboard', Boolean(keyboard));
     if (keyboard) {
-      dialog.style.setProperty('--zoo-keyboard-top', Math.round(viewport.offsetTop + 8) + 'px');
-      dialog.style.setProperty('--zoo-keyboard-height', Math.floor(viewport.height - 16) + 'px');
     }
   }
 
@@ -138,7 +136,7 @@ export function mountZooGame(client, root) {
         bar.className = 'zoo-bar';
         bar.setAttribute('aria-hidden', 'true');
         const fill = document.createElement('span');
-        fill.style.width = (total ? correct / total * 100 : 0) + '%';
+        fill.className = 'zoo-score-' + Math.round(total ? correct / total * 100 : 0);
         bar.append(fill);
         const value = document.createElement('strong');
         value.textContent = correct + ' av ' + total;
@@ -227,7 +225,7 @@ export function mountZooGame(client, root) {
     for (let i = 0; i < 16; i++) {
       const piece = document.createElement('span');
       piece.className = 'zoo-confetti';
-      piece.style.backgroundColor = ['#ffce47','#db4280','#317fb9','#43a36c'][i % 4];
+      piece.classList.add('zoo-confetti-' + (i % 4));
       get('effects').append(piece);
       const angle = Math.random() * Math.PI * 2;
       const distance = 24 + Math.random() * 70;

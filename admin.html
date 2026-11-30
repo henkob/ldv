@@ -1,1113 +1,221 @@
 <!doctype html>
 <html lang="sv"><head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-533FSQ33"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Admin laddar ingen extern statistik (GTM). -->
+<script src="./js/admin-analytics.js?v=structure-1"></script>
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDV – Administration</title>
-<style>select{font:inherit;width:100%;border-radius:12px;padding:13px;border:1px solid #bccbe0;background:#fff}
-:root{font-family:system-ui,-apple-system,sans-serif;color:#132653;background:#eaf3ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(150deg,#cbdff8,#f4f7ff)}main{max-width:760px;margin:7vh auto;padding:24px}.card{background:#fff;border-radius:22px;padding:28px;box-shadow:0 14px 45px #142e551c}h1{margin:0 0 6px}p{line-height:1.5}label{display:block;margin:15px 0 6px;font-weight:650}input,button{font:inherit;width:100%;border-radius:12px;padding:13px}input{border:1px solid #bccbe0}button{border:0;background:#173c83;color:#fff;cursor:pointer;margin-top:15px;font-weight:650}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e6eaf3;color:#17335e}.danger{background:#a02c40}.profile-actions .danger{background:#a02c40}.muted{color:#566782}.status{font-weight:750;padding:12px;border-radius:12px;background:#e9eef8;margin:15px 0}.hidden{display:none}.error{color:#9e2235}.success{color:#14683a}select{width:100%;padding:12px;border-radius:12px;border:1px solid #bccbe0}a{color:#174eaa}.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}.toolbar label{margin-top:6px}.toolbar input,.toolbar select{margin-top:6px}.person-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e7edf5;font-weight:400}.person-row input{width:auto;flex:none}.person-row span{flex:1}.trip-count{font-size:.82rem;color:#506586;white-space:nowrap}.rookie{font-weight:700;color:#a25b0b}.count{font-weight:650;margin:12px 0}.person-row[hidden]{display:none!important}@media(max-width:520px){.toolbar{grid-template-columns:1fr}}textarea{width:100%;padding:12px;border:1px solid #bccbe0;border-radius:12px;font:inherit;min-height:100px}.edit-person{width:auto;padding:7px 12px;margin:0}.profile-panel{margin:20px 0;padding:18px;border:1px solid #cbd8e8;border-radius:14px;background:#f8fbff}.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.room-grid label{margin:0}.room-group{border:1px solid #dbe5f2;border-radius:12px;padding:12px 15px;margin:12px 0;background:#fbfdff}.room-group h3{margin:0 0 8px}.room-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e7edf5}.room-entry:last-child{border-bottom:0}.room-entry button{width:auto;padding:7px 12px;margin:0 0 0 10px}.history-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #e1e9f3}.history-row input{width:auto}.history-row span{flex:1}.history-status{font-weight:650}.profile-actions{display:flex;gap:12px}.profile-actions button{flex:1}small{display:block;margin-top:14px;line-height:1.5}
-.admin-section{margin:18px 0;border:1px solid #d7e1f0;border-radius:14px;padding:0 16px 14px}.admin-section>summary{cursor:pointer;font-size:1.2rem;font-weight:750;padding:17px 4px;list-style-position:inside}.admin-section[open]>summary{border-bottom:1px solid #e5ebf5;margin-bottom:14px}.admin-section:not([open]){padding-bottom:0}.admin-section>summary:focus-visible{outline:3px solid #4778d2;border-radius:8px}.admin-section #people-list,.admin-section #rooms-list{max-height:none;overflow:visible;padding-right:0}@media(max-width:520px){.admin-section{padding-left:10px;padding-right:10px}.person-row{flex-wrap:wrap}.trip-count{white-space:normal}}.compact-view{max-width:540px!important}.compact-view dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:9px 12px;margin:16px 0}.compact-view dt{font-weight:700;color:#526784}.compact-view dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.compact-view .view-divider{grid-column:1/-1;border-top:1px solid #e1e9f3;margin:5px 0}@media(max-width:520px){.compact-view dl{grid-template-columns:95px minmax(0,1fr)}}.profile-overlay{position:fixed;inset:0;z-index:1000;background:#0b1834b8;display:flex;justify-content:center;align-items:center;padding:16px}.profile-overlay.hidden{display:none}.profile-overlay .profile-panel{position:relative;width:min(100%,680px);max-height:calc(100dvh - 32px);overflow-y:auto;margin:0;background:white;box-shadow:0 20px 70px #0005}.profile-close{position:sticky;top:0;float:right;width:42px;height:42px;padding:0;margin:0 0 0 12px;font-size:26px;z-index:2}.profile-overlay h3{margin-top:4px}body.profile-modal-open{overflow:hidden}@media(max-width:520px){.profile-overlay{padding:8px}.profile-overlay .profile-panel{max-height:calc(100dvh - 16px)}.profile-actions{flex-wrap:wrap}.profile-actions button{min-width:40%}}
-.trip-controls{border-top:1px solid #d8e2f1;margin-top:18px;padding-top:12px}.trip-controls button{margin-top:8px}.access-control{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:12px 14px;border:1px solid #d8e2f1;border-radius:12px;background:#f3f7fd;margin:12px 0 6px}.access-control strong{font-size:.98rem}.access-status{font-size:.85rem;color:#526784;margin-top:3px}.access-switch{display:inline-flex;align-items:center;margin:0;cursor:pointer;flex-shrink:0}.access-switch input{position:absolute;width:1px;height:1px;opacity:0}.access-track{width:56px;height:30px;border-radius:20px;background:#8794a8;position:relative;transition:background .2s}.access-track:before{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:white;box-shadow:0 1px 4px #0003;transition:transform .2s}.access-switch input:checked+.access-track{background:#18845b}.access-switch input:checked+.access-track:before{transform:translateX(26px)}.access-switch input:focus-visible+.access-track{outline:3px solid #4778d2;outline-offset:3px}.access-switch input:disabled+.access-track{opacity:.5;cursor:wait}/* Kompakt administration */
-main{max-width:920px;margin:20px auto;padding:12px}
-.card{padding:22px;border-radius:16px}
-h1{font-size:1.65rem}h2{font-size:1.2rem}h3{font-size:1.05rem}
-p{margin:8px 0;line-height:1.4}
-label{margin:9px 0 4px;font-size:.92rem}
-input,select,textarea{font-size:.94rem;padding:8px 10px;border-radius:8px}
-button{font-size:.92rem;padding:9px 12px;border-radius:8px;margin-top:8px}
-.status{padding:9px 12px;margin:10px 0}
-.admin-section{margin:10px 0;padding:0 12px 10px;border-radius:10px}
-.admin-section>summary{font-size:1.05rem;padding:11px 2px}
-.admin-section[open]>summary{margin-bottom:8px}
-.toolbar{gap:9px}.toolbar label{margin-top:3px}
-.toolbar input,.toolbar select{margin-top:4px}
-.person-row{gap:8px;padding:6px 0;font-size:.92rem}
-.edit-person,.room-entry button{padding:5px 9px;font-size:.83rem}
-.trip-count{font-size:.78rem}
-.count{margin:8px 0;font-size:.9rem}
-.room-group{padding:8px 11px;margin:7px 0;border-radius:9px}
-.room-group h3{margin:0 0 4px;font-size:.98rem}
-.room-entry{padding:5px 0;font-size:.92rem}
-.profile-overlay .profile-panel{padding:18px;border-radius:12px}
-.profile-panel label{margin:8px 0 3px}
-.profile-panel input,.profile-panel select,.profile-panel textarea{padding:8px 10px}
-.profile-actions{gap:8px}.profile-actions button{margin-top:8px}
-.room-grid{gap:10px}
-.profile-close{width:34px;height:34px;font-size:22px}
-@media(max-width:520px){main{padding:6px;margin:6px auto}.card{padding:14px;border-radius:12px}.toolbar{grid-template-columns:1fr}.person-row{gap:6px}.room-grid{grid-template-columns:1fr}.profile-overlay .profile-panel{padding:12px}}
-.access-control{width:max-content;max-width:100%;margin:0 0 10px auto;padding:7px 10px;gap:12px;border-radius:10px}.access-control strong{font-size:.86rem}.access-status{font-size:.76rem}.access-track{width:48px;height:26px}.access-track:before{width:20px;height:20px}.access-switch input:checked+.access-track:before{transform:translateX(22px)}.add-person-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;padding:9px 14px;margin:10px 0}.add-person-button svg{flex:none}@media(max-width:520px){.add-person-button{width:auto}}.add-person-button{display:flex!important;width:max-content!important;max-width:100%;margin:10px 0 10px auto!important;justify-content:center}.avatar{object-fit:cover;border-radius:50%;background:#dce7f6;flex-shrink:0}.avatar-small{width:38px;height:38px}.avatar-large{width:112px;height:112px}.avatar-editor{display:flex;gap:18px;align-items:center;margin:12px 0 18px;flex-wrap:wrap}.avatar-editor input[type=file]{max-width:290px;font-size:.85rem}.avatar-editor button{width:auto;margin:6px 6px 0 0;padding:7px 10px}.avatar-editor p{font-size:.8rem}.avatar-editor label{margin:0 0 5px}#view-avatar{text-align:center;margin:8px 0 15px}.avatar-editor{display:flex;flex-direction:column;align-items:stretch;gap:16px}.avatar-editor>.avatar-large{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;align-self:center}.avatar-editor>div{width:100%}.avatar-editor input[type=file]{max-width:100%;width:100%}html,body{max-width:100%;overflow-x:clip}main,.card,#panel,.admin-section,.toolbar,.person-row{min-width:0;max-width:100%}.person-row{flex-wrap:wrap}.person-row span{min-width:0;overflow-wrap:anywhere}.trip-count{white-space:normal}.profile-panel{max-width:100%;overflow-wrap:anywhere}.selected-trip-heading{margin:26px 0 18px;padding:16px 0 14px;border-bottom:2px solid #dce5f2}.trip-eyebrow{display:block;font-size:.73rem;letter-spacing:.11em;font-weight:800;color:#647a99}.selected-trip-heading h2{font-size:clamp(1.55rem,5.5vw,2.1rem);margin:7px 0 0;color:#132653;line-height:1.2}.trip-footer{margin:35px 0 12px;padding:20px 0 12px;border-top:1px solid #d8e2f1}.trip-footer label{font-size:.95rem}.trip-footer p{font-size:.82rem;margin:8px 0 0}.access-control{margin-left:auto!important}.access-control strong{font-size:.9rem}.access-status{font-weight:750}.access-switch input:checked+.access-track{background:#21815d}@media(max-width:520px){main{width:100%;margin:0 auto;padding:14px 10px}.card{padding:18px 14px}.room-grid{grid-template-columns:1fr}.profile-actions{flex-wrap:wrap}.profile-actions button{min-width:120px}.admin-section{margin:14px 0}.person-row{gap:8px}}</style><style>/* Desktop-first participant administration, responsive on mobile */
-@media(min-width:900px){
- main{max-width:1380px!important;width:min(96%,1380px)!important;margin-inline:auto!important}
- .admin-section{padding:22px!important}
- .admin-section .toolbar{display:grid!important;grid-template-columns:2fr 1fr!important;gap:12px!important}
- #people-list .person-row{display:grid!important;grid-template-columns:32px 44px minmax(200px,2fr) minmax(135px,1fr) 100px!important;gap:12px!important;align-items:center!important;padding:10px 14px!important}
- #people-list .person-row:nth-child(even){background:#f4f7fc}
- #people-list .person-row>span:nth-of-type(1){min-width:0!important}
-}
-.ldv-admin-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
-.ldv-admin-actions button{width:auto!important}
-@media(max-width:599px){.ldv-admin-actions{align-items:stretch;flex-direction:column}.ldv-admin-actions button{width:100%!important}}
-</style><style>.ldv-copy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ldv-copy-grid label{min-width:0}@media(max-width:650px){.ldv-copy-grid{grid-template-columns:1fr}}#copy-result{margin:12px 0;line-height:1.6}</style><style>
-.ldv-admin-tabs{display:flex;flex-wrap:wrap;gap:7px;border-bottom:2px solid #d8e3f1;margin:22px 0 14px}
-.ldv-admin-tabs button{width:auto!important;margin:0 0 -2px!important;padding:13px 19px!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:10px 10px 0 0!important;background:transparent!important;color:#405779!important;font-weight:700!important;box-shadow:none!important}
-.ldv-admin-tabs button[aria-selected="true"]{background:#fff!important;color:#142b60!important;border-bottom-color:#31538b!important}
-.ldv-admin-tabs button:focus-visible{outline:3px solid #31538b;outline-offset:-3px}
-.ldv-admin-tabpane[hidden]{display:none!important}
-.ldv-admin-tabpane>details.admin-section{margin-top:0}
-.ldv-admin-tabpane>.add-person-button{display:inline-flex;width:auto!important;margin:12px 0}
-#trip-copy-section{display:none!important}
-@media(max-width:600px){.ldv-admin-tabs{gap:2px}.ldv-admin-tabs button{flex:1 1 auto;padding:11px 8px!important;font-size:12px!important}}
-</style><style>
-/* Compact, full-width administration without collapsible panels */
-body{background:#f1f5fa}
-main{max-width:1500px!important;width:100%!important;margin:0 auto!important;padding:12px 16px 28px!important}
-main>.card{padding:16px 18px!important;border-radius:12px!important;box-shadow:none!important;border:0!important}
-#panel>.selected-trip-heading{margin:12px 0!important}
-#panel .admin-section{border:0!important;border-radius:0!important;padding:4px 0!important;margin:0!important;box-shadow:none!important}
-#panel .admin-section>h3{font-size:1.05rem;margin:4px 0 10px}
-#panel .admin-section>p.muted{margin:6px 0 12px}
-#panel .toolbar{gap:8px!important;margin:8px 0!important}
-#panel .toolbar label{margin:4px 0!important}
-#panel .toolbar input,#panel .toolbar select{padding:9px 10px!important;border-radius:8px!important}
-#panel .ldv-admin-tabs{margin:12px 0 8px}
-#panel .ldv-admin-tabs button{padding:10px 14px!important}
-#panel #people-list .person-row{margin:0!important}
-#panel #people-count{margin:8px 0!important}
-#panel #rooms-list{margin-top:8px}
-@media(max-width:650px){main{padding:5px!important}main>.card{padding:10px!important;border-radius:8px!important}#panel .ldv-admin-tabs button{padding:9px 6px!important}}
-</style><style>.ldv-add-inline{max-width:900px;padding:4px 0}.ldv-add-inline h3{margin:6px 0}.ldv-add-inline form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}.ldv-add-inline form label{margin:6px 0 0}.ldv-add-inline form input{padding:10px}.ldv-add-inline .profile-actions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-start}.ldv-add-inline .profile-actions button{width:auto;min-width:150px;margin-top:8px}@media(max-width:650px){.ldv-add-inline form{grid-template-columns:1fr}.ldv-add-inline .profile-actions{flex-wrap:wrap}}</style><style>#rooms-list .room-entry{justify-content:flex-start;gap:10px;padding:7px 0}#rooms-list .room-entry .room-avatar{width:42px;height:42px;min-width:42px;object-fit:cover;border-radius:50%;flex:none}#rooms-list .room-entry>span{flex:1;min-width:0}#rooms-list .room-entry button{margin:0 0 0 auto}@media(max-width:600px){#rooms-list .room-entry .room-avatar{width:38px;height:38px;min-width:38px}}</style><style>@media(min-width:900px){#people-list .person-row{grid-template-columns:32px 44px minmax(200px,1fr) 100px!important}}</style><style>#panel .ldv-person-filter{border:0;padding:0;margin:4px 0;min-width:0}#panel .ldv-person-filter legend{font-weight:650;padding:0;margin:0 0 8px}#panel .ldv-person-filter-options{display:flex;flex-direction:row;gap:8px 18px;align-items:center;flex-wrap:nowrap;overflow-x:auto}#panel .ldv-person-filter-options label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:0!important;font-weight:500;cursor:pointer}#panel .ldv-person-filter-options input[type=radio]{width:18px;height:18px;margin:0;accent-color:#173c83;flex:none}@media(min-width:900px){#participants-section .toolbar{grid-template-columns:minmax(220px,1fr) minmax(320px,1fr)!important}}@media(max-width:650px){#participants-section .toolbar{grid-template-columns:1fr!important}}</style><style>#panel #who{display:none!important}#panel>.access-control{margin:12px 0 8px}#panel .trip-footer{margin-top:8px}</style><style>.ldv-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#participants-section .ldv-search-label{margin:0!important}#participants-section .ldv-search-label input{margin:0!important}#panel .ldv-admin-tabs button{font-size:clamp(19px,4.7vw,25px)!important;font-weight:750!important;line-height:1.12!important}#panel .selected-trip-heading{padding-top:5px!important}</style><style>#participants-section .ldv-search-above-list{margin:8px 0 2px}#participants-section .ldv-search-above-list input{display:block;width:100%;margin:0!important;padding:10px 12px!important}#participants-section .toolbar{display:block!important;margin-bottom:6px!important}#participants-section .ldv-person-filter{margin:0!important}#participants-section #people-count{margin:8px 0!important;line-height:1.4;font-size:.95rem}</style><style>#people-count{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}#people-count .ldv-summary-total{white-space:nowrap}#people-count .ldv-summary-badges{display:flex;flex-wrap:wrap;gap:7px}#people-count .ldv-summary-badge{display:inline-flex;align-items:center;gap:3px;padding:6px 11px;border-radius:9px;background:#eaf1fb;color:#173c70;font-weight:500;white-space:nowrap}#people-count .ldv-summary-badge strong{font-weight:750}</style><style>
-#panel .ldv-admin-actions{margin-top:36px!important}
-#panel .trip-footer{margin-top:18px}
-#panel .access-control{margin:24px 0 12px}
-.ldv-admin-menu-open{position:fixed;right:19px;bottom:calc(20px + env(safe-area-inset-bottom));height:76px;width:76px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:#080d77;color:white;font-size:24px;z-index:38;box-shadow:0 6px 25px #07134b70;display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;cursor:pointer}
-.ldv-admin-menu-label{font-size:12px;font-weight:700}
-.ldv-admin-menu-backdrop:not([hidden]){position:fixed;inset:0;background:rgba(6,17,58,.55);z-index:39}
-.ldv-admin-menu-sheet:not([hidden]){position:fixed;right:12px;bottom:calc(103px + env(safe-area-inset-bottom));width:min(370px,calc(100vw - 24px));display:flex;flex-direction:column;padding:8px;background:rgba(8,22,99,.96);border:1px solid rgba(255,255,255,.24);border-radius:22px;box-shadow:0 20px 55px #06134180;z-index:40}
-.ldv-admin-menu-sheet a,.ldv-admin-menu-sheet button{display:block;width:100%;min-height:51px;padding:11px 14px;text-align:left;border:0;border-bottom:1px solid rgba(255,255,255,.17);background:transparent;color:white;text-decoration:none;font-size:15px;font-weight:500}
-.ldv-admin-menu-sheet :last-child{border-bottom:0}
-.ldv-admin-menu-open:focus-visible,.ldv-admin-menu-sheet :focus-visible{outline:3px solid #f4d34d;outline-offset:3px}
-</style><style>#ldv-export-csv{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important}#ldv-export-csv .ldv-download-icon{flex:none;vertical-align:middle}</style><style>
-/* Kompakt deltagarvy med utfallande profilbild */
-#view-overlay .compact-view{padding:0!important;overflow:hidden!important;display:flex;flex-direction:column;max-height:min(90dvh,900px);width:min(96vw,540px)}
-#view-overlay #view-avatar{order:0;margin:0!important;width:100%;height:clamp(320px,56vh,620px);background:#dce7f6;overflow:hidden}
-#view-overlay .ldv-view-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 32%;border-radius:0}
-#view-overlay #view-title{order:1;margin:18px 22px 12px!important;padding-right:40px;font-size:clamp(1.25rem,5vw,1.7rem);line-height:1.25;overflow-wrap:anywhere}
-#view-overlay #view-content{order:2;margin:0 22px 18px;overflow:auto}
-#view-overlay #view-content dl{margin:0;display:grid;grid-template-columns:minmax(75px,105px) minmax(0,1fr);gap:12px 16px}
-#view-overlay #view-content dd{overflow-wrap:anywhere}
-#view-overlay .profile-actions{order:3;margin:0!important;padding:12px 22px 22px;display:flex;gap:10px}
-#view-overlay .profile-actions button{flex:1;min-width:0}
-#view-overlay #view-close{z-index:3;top:12px;right:12px;position:absolute}
-</style><style>
-/* Kompakt profilredigering, utan att radera dolda profiluppgifter */
-#profile-panel .avatar-editor>.avatar-large{width:112px!important;height:112px!important;max-width:112px!important;aspect-ratio:1!important;border-radius:50%!important;align-self:center}
-#profile-panel .avatar-editor{gap:10px!important;margin:8px 0 16px!important}
-#profile-panel #avatar-upload:not([hidden]){display:inline-block!important;width:auto!important;margin:10px 0!important}\n#profile-panel #avatar-upload[hidden],#profile-panel #admin-photo-editor[hidden]{display:none!important}
-#profile-panel label[for="profile-bio"],#profile-panel #profile-bio,
-#profile-panel label[for="profile-helmet"],#profile-panel #profile-helmet,
-#profile-panel label[for="profile-jacket"],#profile-panel #profile-jacket,
-#profile-panel label[for="profile-pants"],#profile-panel #profile-pants{display:none!important}
-</style><style>#profile-panel #profile-title{font-size:clamp(1.55rem,5.5vw,2rem)!important;line-height:1.2!important;font-weight:800!important;padding-right:44px}</style><style>
-#profile-panel .ldv-avatar-file-row{display:flex;align-items:center;gap:10px;min-width:0;width:100%}
-#profile-panel .ldv-avatar-file-row #avatar-file{flex:1 1 auto;min-width:0;width:100%;max-width:none!important;margin:0}
-#profile-panel .ldv-avatar-file-row #avatar-file::file-selector-button{font-size:1rem;font-weight:700;padding:12px 16px;margin-right:10px;border-radius:10px;border:1px solid #c4d0e0;background:#e4e9f3;color:#172e58;cursor:pointer}
-#profile-panel .ldv-avatar-file-row #avatar-remove{flex:0 0 auto;width:auto!important;margin:0!important;white-space:nowrap;padding:12px 10px}
-@media(max-width:520px){#profile-panel .ldv-avatar-file-row{gap:6px}#profile-panel .ldv-avatar-file-row #avatar-file{font-size:.8rem}#profile-panel .ldv-avatar-file-row #avatar-file::file-selector-button{padding:12px 10px;margin-right:5px;font-size:.92rem}#profile-panel .ldv-avatar-file-row #avatar-remove{padding:12px 7px;font-size:.8rem}}
-</style><style>/* Admin authentication only: LDV cinematic glass design v3.28 */
-body.ldv-admin-auth{background:#16477e url('./Appbilder/sun.webp') center 62% / cover no-repeat fixed!important;min-height:100dvh}
-body.ldv-admin-auth main{min-height:100dvh;max-width:none!important;margin:0!important;padding:clamp(115px,22vh,230px) 18px 50px!important;display:flex;justify-content:center;align-items:flex-start}
-body.ldv-admin-auth main>.card{position:relative;width:min(100%,440px);margin:0 auto!important;padding:116px 22px 26px!important;text-align:center;border:1px solid #fff!important;outline:1px solid rgba(255,255,255,.95);outline-offset:-1px;border-radius:28px;background:rgba(233,245,255,.29);-webkit-backdrop-filter:blur(9px) saturate(125%);backdrop-filter:blur(9px) saturate(125%);box-shadow:0 16px 45px #071e4840}
-body.ldv-admin-auth #ldv-admin-auth-logo{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:clamp(180px,56vw,235px);aspect-ratio:1;border:1px solid white;border-radius:50%;filter:drop-shadow(0 10px 14px rgba(0,15,45,.65)) drop-shadow(0 3px 5px rgba(0,15,45,.4));object-fit:contain;cursor:pointer}
-body.ldv-admin-auth #ldv-admin-auth-version{position:fixed;top:max(15px,env(safe-area-inset-top));left:18px;color:white;font-size:11px;font-weight:700;text-shadow:0 1px 4px #001c48;z-index:5}
-body.ldv-admin-auth #ldv-admin-auth-heading{display:block;margin:5px 0 20px;font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.15;color:#0b2756}
-body.ldv-admin-auth #login{text-align:left}
-body.ldv-admin-auth #login label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-body.ldv-admin-auth #login input{margin:0 0 12px!important;padding:13px 15px!important;border-radius:11px!important}body.ldv-admin-auth #login input::placeholder{color:#8390a2;opacity:1}body.ldv-admin-auth #login input,body.ldv-admin-auth #reset input{background:rgba(255,255,255,.94);border:1px solid #a7bfdc;font-size:16px}
-body.ldv-admin-auth #login button,body.ldv-admin-auth #reset button:not(.secondary){background:linear-gradient(180deg,#1654a0,#082d6a);box-shadow:0 5px 12px #102f6233}
-body.ldv-admin-auth main>.card>p:last-child{margin:17px 0 0}
-body.ldv-admin-auth #ldv-admin-menu-open{display:none!important}
-body.ldv-admin-auth #message:empty{display:none}
-body.ldv-admin-auth #forgot{margin-top:10px}
-body.ldv-admin-auth #recovery-request{margin-top:12px;text-align:left}
-body.ldv-admin-auth #recovery-request label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-body.ldv-admin-auth #recovery-request input{background:rgba(255,255,255,.94);border:1px solid #a7bfdc;border-radius:11px;padding:13px 15px;font-size:16px;margin:0 0 12px}
-body.ldv-admin-auth #recovery-request button[type=submit]{background:linear-gradient(180deg,#1654a0,#082d6a);color:#fff;box-shadow:0 5px 12px #102f6233}
-body.ldv-admin-auth #recovery-back{margin-top:10px}
-body.ldv-admin-auth #panel{display:none!important}
-body.ldv-admin-auth main>.card>p:last-child{display:block}
-body:not(.ldv-admin-auth) #ldv-admin-auth-logo,body:not(.ldv-admin-auth) #ldv-admin-auth-heading{display:none!important}
-body:not(.ldv-admin-auth) #ldv-admin-auth-version{position:fixed;top:8px;right:10px;z-index:1000;padding:3px 7px;border-radius:6px;background:#173d70;color:#fff;font:700 12px 'Barlow Condensed',Arial,sans-serif;pointer-events:none}
-body:not(.ldv-admin-auth) main>.card{background:#fff}
-body.ldv-admin-auth #ldv-admin-auth-logo{max-width:235px!important;max-height:235px!important;display:block!important}
-body.ldv-admin-auth #ldv-admin-auth-heading{display:block!important}
-@media(prefers-reduced-transparency:reduce){body.ldv-admin-auth main>.card{background:rgba(255,255,255,.94);-webkit-backdrop-filter:none;backdrop-filter:none}}
-</style><style>/* Admin login bottom links */
-#ldv-admin-auth-links{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:18px;text-align:left}
-#ldv-admin-auth-links a,#ldv-admin-auth-links #forgot{font-family:var(--ldv-font-heading,'Barlow Condensed',sans-serif)!important;font-size:21px!important;font-weight:700!important;line-height:1.2!important;color:#fff!important;text-decoration:none!important;text-shadow:0 2px 4px rgba(0,14,53,.95),0 0 12px rgba(0,18,58,.75)!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;width:auto!important;min-width:0;cursor:pointer}#ldv-admin-auth-links a:hover,#ldv-admin-auth-links #forgot:hover,#ldv-admin-auth-links a:focus-visible,#ldv-admin-auth-links #forgot:focus-visible{text-decoration:underline!important;text-underline-offset:4px}
-#ldv-admin-auth-links #forgot{text-align:right;white-space:nowrap}
-body:not(.ldv-admin-auth) #ldv-admin-auth-links{display:none!important}
-</style><style>#view-overlay .ldv-view-photo{object-fit:contain!important;background:#dce7f6}
-/* v3.39: no shadow on admin logo */
-#ldv-admin-auth-logo{filter:none!important;box-shadow:none!important;text-shadow:none!important}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./ldv-design-system.css?v=373"><style>
-/* LDV: right-aligned menu items in app and admin */
-.ldv-admin-menu-sheet a,.ldv-admin-menu-sheet button{text-align:right;}
-</style>
-<style>/* v3.74: login heading and consistent navigation links */
-body.ldv-admin-auth #ldv-admin-auth-heading{color:#fff!important;text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8)!important}
-#ldv-admin-auth-links a{display:inline-flex!important;align-items:center!important;gap:9px!important;white-space:nowrap!important}
-#ldv-admin-auth-links .ldv-auth-link-icon{width:24px;height:24px;flex:0 0 24px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8))}
-</style><style>/* v3.75: equal-sized aligned login links and button label */
-body.ldv-admin-auth #ldv-admin-auth-links{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
-body.ldv-admin-auth #ldv-admin-auth-links a,body.ldv-admin-auth #ldv-admin-auth-links #forgot{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;vertical-align:middle!important;white-space:nowrap!important;line-height:1.2!important;font-size:21px!important;font-weight:700!important;margin:0!important;padding:0!important;min-height:30px!important}
-body.ldv-admin-auth #ldv-admin-auth-links .ldv-auth-link-icon{display:block!important;width:24px!important;height:24px!important;flex:0 0 24px!important}
-body.ldv-admin-auth #ldv-admin-auth-links #forgot::before{content:none!important;display:none!important}
-body.ldv-admin-auth #login button[type=submit]{font-family:var(--ldv-font-heading,'Barlow Condensed',sans-serif)!important;font-size:21px!important;font-weight:700!important;line-height:1.2!important}
-@media(max-width:380px){body.ldv-admin-auth #ldv-admin-auth-links a,body.ldv-admin-auth #ldv-admin-auth-links #forgot{font-size:clamp(16px,5vw,21px)!important;gap:5px!important}body.ldv-admin-auth #ldv-admin-auth-links .ldv-auth-link-icon{width:20px!important;height:20px!important;flex-basis:20px!important}}
-</style><style>/* Unified sans-serif typography across LDV v3.82 / admin v3.76 */
-:root{--ldv-font-body:Arial,Helvetica,sans-serif;--ldv-font-heading:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-family:var(--ldv-font-body)!important}
-html,body,body :is(p,span,div,label,a,li,td,th,small,strong,b,em,i,blockquote,legend,summary,figcaption,option),button,input,select,textarea{font-family:var(--ldv-font-body)!important}
-body :is(h1,h2,h3,h4,h5,h6),body :is(.tag,.ldv-menu-sheet button,.ldv-menu-sheet a,#ldv-admin-menu-sheet button,#ldv-admin-menu-sheet a),body :is(#ldv-admin-auth-links a,#ldv-admin-auth-links button,#login button[type=submit]){font-family:var(--ldv-font-heading)!important}
-</style><style>/* Compact participant rows: show notes only when meaningful; icon-only edit button */
-.ldv-person-note:empty{display:none!important}.person-row .edit-person{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;flex:0 0 48px!important;border-radius:12px!important;background:#10166c!important;color:#fff!important}.person-row .edit-person svg{display:block;flex:none}@media(max-width:560px){.person-row .edit-person{order:2}}
-</style><style>
-/* v3.85 desktop: keep checkbox, avatar, name, optional note and edit button on one row */
-@media (min-width:900px){
- #people-list .person-row{
-  display:grid!important;
-  grid-template-columns:32px 44px minmax(0,2fr) minmax(0,1fr) 100px!important;
-  align-items:center!important;
-  grid-auto-flow:row!important;
- }
- #people-list .person-row>.ldv-person-name{grid-column:3;min-width:0}
- #people-list .person-row>.ldv-person-note{grid-column:4;min-width:0;margin:0!important;flex:none!important}
- #people-list .person-row>.edit-person{grid-column:5;grid-row:1;justify-self:center}
-}
-</style><style>
-/* Desktop: size the name column to the longest participant name, with notes immediately after */
-@media (min-width:900px){
- #people-list .person-row{
-  grid-template-columns:32px 44px max-content minmax(0,1fr) 100px!important;
- }
- #people-list .person-row>.ldv-person-name{
-  grid-column:3;
-  width:max-content!important;
-  max-width:100%;
-  flex:none!important;
- }
- #people-list .person-row>.ldv-person-note{
-  grid-column:4;
-  justify-self:start;
-  margin:0!important;
- }
- #people-list .person-row>.edit-person{
-  grid-column:5;
-  grid-row:1;
- }
-}
-</style><style>/* Admin note icon: only present for actual notes */
-#people-list .ldv-person-note{display:inline-flex!important;align-items:center;gap:5px}#people-list .ldv-note-icon{display:inline-block;flex:0 0 15px;color:#66758d;vertical-align:middle}
-</style><style>
-.ldv-admin-tabs:has(#ldv-tab-profile-views){grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.profile-views-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.profile-views-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.profile-views-table{width:100%;border-collapse:collapse}
-.profile-views-table :is(th,td){padding:8px;text-align:left;border-bottom:1px solid #d5e1f0}
-.profile-views-table :is(th,td):last-child{text-align:right}
-.profile-views-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin-top:8px}
-.profile-views-calendar button{padding:4px;min-width:0;width:100%;margin:0}
-.profile-views-calendar button span{display:block;font-size:.8em}
-.profile-views-calendar button[aria-pressed="true"]{outline:2px solid #142b60;outline-offset:1px}
-@media(max-width:680px){
-  .ldv-admin-tabs:has(#ldv-tab-profile-views){grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .profile-views-layout{grid-template-columns:1fr}
-}
-</style></head><body class="ldv-admin-auth"><span id="ldv-admin-auth-version">v3.123</span><style>
-/* LDV v3.73: gemensamt arbetsflöde för profilbilder i administrationen */
-.ldv-admin-avatar-summary{display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;padding:12px!important}
-#admin-photo-dialog{width:min(92vw,480px);max-height:88dvh;overflow-y:auto;padding:22px;border:1px solid #d5e1f0;border-radius:16px;background:#fff;color:#142b60;box-shadow:0 20px 70px #0c1b3c55}
-#admin-photo-dialog::backdrop{background:rgba(8,21,51,.65)}
-#admin-photo-dialog .ldv-photo-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#admin-photo-dialog h3{font-size:28px;margin:0}
-#admin-photo-dialog #admin-photo-close{background:#e7edf7;color:#142b60;border:0;border-radius:10px;font-size:26px;width:40px;height:40px}
-#admin-photo-dialog #admin-photo-current{display:block;margin:14px auto}
-#admin-photo-dialog .ldv-photo-dialog-actions{text-align:center}
-#admin-photo-dialog .ldv-avatar-file-row{display:flex;flex-direction:column;align-items:center;gap:12px}
-#admin-photo-dialog #avatar-file{max-width:100%;font-family:Arial,Helvetica,sans-serif;font-size:14px}
-#admin-photo-dialog #avatar-file::file-selector-button{background:#111a67;color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:700;margin-right:10px;cursor:pointer}
-#admin-photo-dialog #avatar-remove{background:#ad2538!important;color:#fff!important}
-#admin-photo-dialog #avatar-upload,#admin-photo-dialog #admin-photo-adjust,#admin-photo-dialog #admin-photo-cancel{padding:12px 16px;min-height:44px;margin:7px 3px}
-#admin-photo-dialog #admin-photo-status{min-height:20px;font-size:14px}
-</style><style>
-/* v3.73: kompakta åtgärder på samma rad i bilddialogen */
-#admin-photo-dialog .ldv-photo-dialog-button-row{display:flex;align-items:stretch;gap:8px;width:100%;margin-top:12px}
-#admin-photo-dialog .ldv-photo-dialog-button-row button{flex:1 1 0!important;width:0!important;min-width:0!important;margin:0!important;padding:11px 5px!important;white-space:normal!important;overflow-wrap:normal!important;font-size:clamp(11px,1.7vw,14px)!important;line-height:1.2!important;gap:5px!important}
-#admin-photo-dialog .ldv-photo-dialog-button-row #avatar-remove{flex:.85 1 0!important;background:#ad2538!important;color:#fff!important}
-#admin-photo-dialog .ldv-photo-dialog-button-row .ldv-action-icon{width:15px!important;height:15px!important}
-#admin-photo-dialog #avatar-upload:not([hidden]){width:100%!important;margin:10px 0 0!important;background:#111a67!important;color:#fff!important}
-@media(max-width:440px){#admin-photo-dialog .ldv-photo-dialog-button-row{gap:4px}#admin-photo-dialog .ldv-photo-dialog-button-row button{font-size:11px!important;padding:10px 3px!important}}
-</style><style>
-/* v3.73: två tydliga lägen i bildredigeraren */
-#admin-photo-dialog [hidden]{display:none!important}
-#admin-photo-dialog #admin-photo-edit-actions{display:flex;gap:8px;margin-top:14px;align-items:stretch}
-#admin-photo-dialog #admin-photo-edit-actions button{flex:1 1 0!important;width:0!important;min-width:0!important;margin:0!important;padding:10px 7px!important;white-space:nowrap!important;font-size:clamp(11px,1.6vw,14px)!important;gap:5px!important}
-#admin-photo-dialog #admin-photo-edit-actions #avatar-upload{flex:1.4 1 0!important;background:#111a67!important;color:#fff!important}
-#admin-photo-dialog #admin-photo-edit-actions .ldv-action-icon{width:15px!important;height:15px!important}
-#admin-photo-dialog #admin-photo-pick .ldv-avatar-file-row{display:block!important}
-#admin-photo-dialog #admin-photo-editor p{font-size:14px!important;margin:8px 0!important}
-#admin-photo-dialog #admin-photo-editor canvas{width:min(100%,250px)!important;margin:10px auto!important}
-#admin-photo-dialog #admin-photo-editor label{margin:8px 0!important}
-#admin-photo-dialog #admin-photo-default-actions{margin-top:12px!important}
-</style><style>
-/* v3.73: lika höga beskärningsknappar och enhetliga stängkryss */
-#admin-photo-dialog #admin-photo-edit-actions{align-items:stretch!important}
-#admin-photo-dialog #admin-photo-edit-actions button{height:46px!important;min-height:46px!important;max-height:46px!important;box-sizing:border-box!important;align-self:stretch!important;line-height:1.15!important}
-#admin-photo-dialog #admin-photo-status:empty{display:none!important}
-#admin-photo-dialog #admin-photo-status{margin:0!important}
-button.profile-close,button#admin-photo-close,button[aria-label="Stäng"],button[aria-label="Stäng personprofil"],button[aria-label="Stäng bildredigering"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:11px!important;background:#111a67!important;color:#fff!important;font-family:Arial,Helvetica,sans-serif!important;font-size:24px!important;font-weight:500!important;line-height:1!important;box-shadow:none!important;flex:none!important}
-button.profile-close:hover,button#admin-photo-close:hover,button[aria-label="Stäng"]:hover,button[aria-label="Stäng personprofil"]:hover,button[aria-label="Stäng bildredigering"]:hover{filter:brightness(1.15)!important}
-</style><style>.history-feedback{font-size:14px;line-height:1.45;margin:8px 0 12px}.history-feedback.error{color:#9e2235;font-weight:700}</style><style>.ldv-admin-name-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end}.ldv-admin-name-row>div{min-width:0}.ldv-admin-name-row label{display:block;margin-bottom:5px}.ldv-admin-name-row input{width:100%;min-width:0;box-sizing:border-box}@media(max-width:560px){.ldv-admin-name-row{gap:6px}.ldv-admin-name-row input{padding:10px 6px;font-size:14px}}.admin-note-hint{display:inline;font-weight:400;font-size:13px;color:#536681;margin-left:6px}.ldv-person-name{flex:1 1 170px!important;min-width:0}.ldv-person-note{flex:1 1 180px!important;min-width:0;color:#50607c;font-size:13px;font-style:italic;overflow-wrap:anywhere}.ldv-person-note:empty::after{content:'–';color:#a0aabd}.person-row .edit-person{flex:0 0 auto!important}@media(max-width:560px){.ldv-person-note{flex-basis:100%!important;order:3;margin-left:48px}.person-row .edit-person{order:2}}</style><style>
-/* v3.73: floating admin menu matches the circular LDV app menu. */
-button#ldv-admin-menu-open{position:fixed!important;right:19px!important;bottom:calc(20px + env(safe-area-inset-bottom))!important;width:76px!important;height:76px!important;min-width:76px!important;min-height:76px!important;max-width:76px!important;max-height:76px!important;aspect-ratio:1!important;border-radius:50%!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;background:#080d77!important;color:#fff!important;box-shadow:0 6px 25px #07134b70!important;z-index:38!important}
-#ldv-admin-menu-open .ldv-admin-menu-symbol{line-height:1.1!important;font-size:24px!important}
-#ldv-admin-menu-open .ldv-admin-menu-label{line-height:1.2!important;font-size:12px!important}
-#ldv-admin-menu-open .ldv-action-icon{display:none!important}
-</style><style>
-/* v3.73: tydliga flikrubriker på mobil och desktop */
-.ldv-admin-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-.ldv-admin-tabs button{font-family:var(--ldv-font-heading,'Barlow Condensed',sans-serif)!important;font-size:clamp(17px,2.1vw,23px)!important;line-height:1.15!important;min-height:62px!important;padding:12px 7px!important;text-align:center!important;white-space:normal!important;overflow-wrap:normal!important}
-@media(max-width:600px){.ldv-admin-tabs button{font-size:clamp(17px,4.2vw,21px)!important;padding:11px 3px!important;min-height:66px!important}}
-</style><style>
-/* v3.73: adminmenyn följer deltagarappens flytande meny */
-#ldv-admin-menu-sheet:not([hidden]){display:flex!important;flex-direction:column-reverse!important;max-height:calc(100dvh - 120px - env(safe-area-inset-top))!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:8px!important}
-#ldv-admin-menu-sheet a,#ldv-admin-menu-sheet button{display:flex!important;align-items:center!important;gap:12px!important;flex:0 0 auto!important;width:100%!important;min-height:61px!important;margin:0!important;padding:12px 14px!important;border:0!important;border-top:1px solid rgba(255,255,255,.17)!important;border-radius:0!important;background:transparent!important;color:#fff!important;text-align:left!important;text-decoration:none!important;font-family:var(--ldv-font-heading,'Barlow Condensed',sans-serif)!important;font-size:21px!important;font-weight:700!important;line-height:1.25!important;white-space:normal!important;box-shadow:none!important}
-#ldv-admin-menu-sheet a:first-child{border-top:0!important}
-#ldv-admin-menu-sheet .ldv-admin-menu-icon{width:27px!important;height:27px!important;flex:0 0 27px!important;display:block!important}
-#ldv-admin-menu-sheet .ldv-action-icon{display:none!important}
-#ldv-admin-menu-sheet a:active,#ldv-admin-menu-sheet button:active{background:rgba(255,255,255,.14)!important}
-#ldv-admin-menu-close:not([hidden]){display:flex!important;position:fixed!important;right:19px!important;bottom:calc(20px + env(safe-area-inset-bottom))!important;width:76px!important;height:76px!important;min-width:76px!important;min-height:76px!important;padding:0!important;margin:0!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:50%!important;background:#080d77!important;color:#fff!important;font:400 32px Arial,sans-serif!important;align-items:center!important;justify-content:center!important;z-index:41!important;box-shadow:0 6px 25px #07134b70!important}
-#ldv-admin-menu-close[hidden]{display:none!important}
-</style><main><div class="card"><img id="ldv-admin-auth-logo" src="./Logos/LDV_St_Anton_2027_intro_korrigerad.gif" alt="La Dolce Vita St. Anton 2027" role="button" tabindex="0" title="Uppdatera appen och rensa cache"><strong id="ldv-admin-auth-heading">Reseledningen</strong>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./ldv-design-system.css?v=3.221">
+<link rel="stylesheet" href="./ldv-admin.css?v=3.222"></head><body class="ldv-admin-auth"><a id="ldv-admin-app-return" href="./index.html" aria-label="Lämna admin och gå till LDV-appen"><span class="ldv-admin-app-return-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg></span><span>LDV-appen</span></a><main><div class="card ldv-auth-card"><span id="ldv-admin-auth-version">v3.222</span><img id="ldv-admin-auth-logo" class="ldv-auth-logo" src="./Logos/LDV-Logotype-St.Anton2027-4color.svg" alt="La Dolce Vita St. Anton 2027" role="button" tabindex="0" title="Uppdatera appen och rensa cache"><strong id="ldv-admin-auth-heading">Reseledningen</strong>
 <div id="message" role="status" aria-live="polite"></div>
-<form id="login"><label for="email">E-post</label><input id="email" type="email" autocomplete="username" placeholder="Ange din e-postadress här" required><label for="password">Lösenord</label><input id="password" type="password" autocomplete="current-password" placeholder="Ange ditt lösenord här" required><button type="submit">Logga in</button></form>
+<form id="login"><input id="email" aria-label="E-post" type="email" autocomplete="username" placeholder="E-post" required><input id="password" aria-label="Lösenord" type="password" autocomplete="current-password" placeholder="Lösenord" required><button type="submit"><span class="ldv-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Logga in</button></form>
 
 <form id="recovery-request" class="hidden"><label for="recovery-email">E-postadress för återställning</label><input id="recovery-email" type="email" autocomplete="email" placeholder="Ange din e-postadress här" required><button type="submit">Skicka återställningslänk</button><button id="recovery-back" type="button" class="secondary">Tillbaka till inloggning</button></form>
 <form id="reset" class="hidden"><h2>Välj nytt lösenord</h2><label for="newpassword">Nytt lösenord (minst 12 tecken)</label><input id="newpassword" type="password" autocomplete="new-password" minlength="12" required><button type="submit">Spara nytt lösenord</button></form>
-<div id="panel" class="hidden"><p id="who" class="muted" hidden></p><div class="selected-trip-heading"><span class="trip-eyebrow">ADMINISTRATION AV DELTAGARE · v3.73</span><h2 id="selected-trip-title">Läser vald resa …</h2></div><nav class="ldv-admin-tabs" role="tablist" aria-label="Administrera resa"><button type="button" id="ldv-tab-participants" role="tab" aria-selected="true" aria-controls="ldv-pane-participants">Deltagare</button><button type="button" id="ldv-tab-rooms" role="tab" aria-selected="false" aria-controls="ldv-pane-rooms" tabindex="-1">Rum</button><button type="button" id="ldv-tab-add" role="tab" aria-selected="false" aria-controls="ldv-pane-add" tabindex="-1">Ny deltagare</button><button type="button" id="ldv-tab-profile-views" role="tab" aria-selected="false" aria-controls="ldv-pane-profile-views" tabindex="-1">Profilvisningar</button></nav><div id="ldv-pane-participants" class="ldv-admin-tabpane" role="tabpanel" aria-labelledby="ldv-tab-participants"></div><div id="ldv-pane-rooms" class="ldv-admin-tabpane" role="tabpanel" aria-labelledby="ldv-tab-rooms" hidden></div><div id="ldv-pane-add" class="ldv-admin-tabpane" role="tabpanel" aria-labelledby="ldv-tab-add" hidden><section class="ldv-add-inline" aria-labelledby="ldv-add-title"><h3 id="ldv-add-title">Ny deltagare</h3><p class="muted">Lägg till en person i registret. Du kan sedan välja om personen ska delta i den aktuella resan.</p><form id="add-person"><label for="first">Förnamn</label><input id="first" required><label for="last">Efternamn</label><input id="last" required><label for="person-email">E-post (valfritt)</label><input id="person-email" type="email"><label for="person-phone">Telefon (valfritt)</label><input id="person-phone"><div class="profile-actions"><button type="submit">Lägg till person</button><button id="add-clear" type="reset" class="secondary">Rensa formuläret</button></div></form></section></div>
-<section id="ldv-pane-profile-views" role="tabpanel" aria-labelledby="ldv-tab-profile-views" hidden>
-  <div class="profile-views-toolbar">
-    <h3>Profilvisningar i The Zoo</h3>
-    <button id="profile-views-refresh" type="button">Uppdatera</button>
+<div id="panel" class="hidden"><p id="who" class="muted" hidden></p><header class="ldv-admin-header">
+  <button type="button" class="ldv-admin-brand" data-admin-view="overview" aria-label="Till adminöversikten"><img src="./Logos/LDV_St_Anton_2027_intro_korrigerad.gif" alt="La Dolce Vita"></button>
+  <p id="admin-title">Reseledningen</p>
+</header>
+<div id="admin-view-context" class="ldv-admin-active-trip">
+  <div class="ldv-admin-trip-line">
+    <p id="admin-active-trip"><span id="dashboard-active">Läser aktiv resa …</span></p>
+    <p id="selected-trip-title" hidden></p>
+    <p id="dashboard-dates"></p>
   </div>
-  <p id="profile-views-status" role="status">Välj en resa för att se statistiken.</p>
-  <div class="profile-views-layout">
-    <div>
-      <h4>Visningar per profil</h4>
-      <table class="profile-views-table">
-        <thead><tr><th scope="col">Profil</th><th scope="col">Öppningar</th></tr></thead>
-        <tbody id="profile-views-totals"></tbody>
-      </table>
+</div>
+<h1 id="admin-view-title" tabindex="-1">Översikt</h1><nav class="ldv-admin-dock" aria-label="Administration"><button type="button" data-admin-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Översikt</button><button type="button" data-admin-view="participants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-4"/></svg>Deltagare</button><button type="button" data-admin-view="rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v16M3 17h18v4M3 13h18a2 2 0 0 1 2 2v2H3v-4z"/><path d="M5 9h5a2 2 0 0 1 2 2v2H3v-2a2 2 0 0 1 2-2z"/></svg>Rum</button><button type="button" data-admin-view="settings" data-admin-target="trip-list-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12a2 2 0 0 1 2 2v11H4V9a2 2 0 0 1 2-2zM9 7V3h6v4M8 10v7M16 10v7"/></svg>Resor</button><button type="button" id="admin-more-toggle" aria-expanded="false" aria-controls="admin-more-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Mer</button></nav><div id="admin-more-backdrop" class="ldv-menu-backdrop"></div><div id="admin-more-sheet" class="ldv-menu-sheet" role="navigation" aria-label="Fler adminfunktioner" inert><p class="admin-version" aria-label="Versionsnummer">Version 3.222</p>
+<button type="button" data-admin-view="settings" data-admin-target="itinerary-editor" data-itinerary-part="notices"><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 17-6v16L3 14zM7 15l2 6h4l-2-5"/></svg>Viktiga meddelanden</button>
+<button type="button" data-admin-view="settings" data-admin-target="itinerary-editor" data-itinerary-part="program"><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>Veckoprogram</button>
+<button type="button" data-admin-view="zoo"><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v5M7 21h10"/></svg>Who is Who in the Zoo</button>
+<button type="button" data-admin-view="settings" data-admin-target="itinerary-editor" data-itinerary-part="travel"><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 9 15M22 2l-7 20-4-9-9-4z"/></svg>Reseinformation</button>
+<button type="button" data-admin-view="settings" data-admin-target="access-period" data-itinerary-part="access"><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Deltagarappen</button>
+<button type="button" data-admin-view="profile-views"><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-5M12 17V7M17 17V4"/></svg>Statistik</button>
+<hr class="admin-menu-separator">
+<a href="https://www.facebook.com/messages/t/1690635464370920" target="_blank" rel="noopener noreferrer" data-messenger><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L3 21l1.8-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="m7.5 13 3.1-3.3 2.6 2.3 3.3-3"/></svg>Messenger<span class="ldv-visually-hidden"> (öppnas i nytt fönster)</span></a>
+<button type="button" id="admin-about"><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>Om admin</button>
+<a href="./index.html"><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Till LDV-appen</a>
+<button id="logout" type="button" class="secondary"><svg class="ldv-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logga ut</button></div><button id="admin-more-close" class="ldv-menu-close" aria-label="Stäng menyn" inert hidden>×</button>
+<section id="ldv-pane-overview"><p id="overview-trip-note" class="ldv-overview-note" role="status" hidden></p>
+<section class="ldv-overview-group" aria-labelledby="overview-group-0"><h2 id="overview-group-0">Under resan</h2><div class="ldv-admin-tiles"><button type="button" class="ldv-admin-tile" data-admin-view="settings" data-admin-target="itinerary-editor" data-itinerary-part="notices"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3h4l11 5V5L7 10H3z M7 14l2 6h3l-2-5 M21 9v6"/></svg><span>Viktiga meddelanden</span></strong><span class="ldv-admin-tile-description">Lägg in viktig information på startsidan.</span><span class="ldv-admin-tile-status" data-tile-status="notices" hidden></span></button><button type="button" class="ldv-admin-tile" data-admin-view="settings" data-admin-target="itinerary-editor" data-itinerary-part="program"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3z M7 3v6 M17 3v6 M3 11h18 M7 15h2 M12 15h2 M7 18h2"/></svg><span>Veckoprogram</span></strong><span class="ldv-admin-tile-description">Ändra aktiviteter och tider.</span><span class="ldv-admin-tile-status" data-tile-status="program" hidden></span></button><button type="button" class="ldv-admin-tile" data-admin-view="zoo"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v7a4 4 0 0 1-8 0z M8 5H4v3a4 4 0 0 0 4 4 M16 5h4v3a4 4 0 0 1-4 4 M12 14v5 M7 21h10 M9 19h6"/></svg><span>Who is Who in the Zoo</span></strong><span class="ldv-admin-tile-description">Följ tävlingen, resultat och topplista.</span><span class="ldv-admin-tile-status" data-tile-status="zoo" hidden></span></button></div></section>
+<section class="ldv-overview-group" aria-labelledby="overview-group-2"><h2 id="overview-group-2">Deltagare och rum</h2><div class="ldv-admin-tiles"><button type="button" class="ldv-admin-tile" data-admin-view="participants"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M16 4a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-4"/></svg><span>Hantera deltagare</span></strong><span class="ldv-admin-tile-description">Visa och redigera deltagare på resan.</span><span class="ldv-admin-tile-meta"><span id="dashboard-guests">–</span></span></button><button type="button" class="ldv-admin-tile" data-admin-view="rooms"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V5 M21 21v-9a2 2 0 0 0-2-2H9v5 M3 15h18 M3 21v-6 M6 10h3"/></svg><span>Fördela rum</span></strong><span class="ldv-admin-tile-description">Hantera rum och rumskamrater.</span><span class="ldv-admin-tile-status" data-tile-status="rooms" hidden></span><span class="ldv-admin-tile-meta"><span id="dashboard-rooms">–</span> utan placering</span></button><button type="button" class="ldv-admin-tile" data-admin-view="add"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M19 8v6 M16 11h6"/></svg><span>Ny deltagare</span></strong><span class="ldv-admin-tile-description">Lägg till en person i registret.</span></button></div></section>
+<section class="ldv-overview-group" aria-labelledby="overview-group-1"><h2 id="overview-group-1">Inför resan</h2><div class="ldv-admin-tiles"><button type="button" class="ldv-admin-tile" data-admin-view="settings" data-admin-target="itinerary-editor" data-itinerary-part="travel"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 9 15 M22 2l-7 20-4-9-9-4 20-7"/></svg><span>Reseinformation</span></strong><span class="ldv-admin-tile-description">Uppdatera utresa, hemresa och bagage.</span><span class="ldv-admin-tile-status" data-tile-status="travel" hidden></span></button><button type="button" class="ldv-admin-tile" data-admin-view="settings" data-admin-target="access-period" data-itinerary-part="access"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M11 18h2"/></svg><span>Åtkomst till appen</span></strong><span class="ldv-admin-tile-description">Öppna och stäng appen för deltagarna.</span><span class="ldv-admin-tile-status" data-tile-status="access" hidden></span><span class="ldv-admin-tile-meta"><span id="dashboard-access">–</span></span></button><button type="button" class="ldv-admin-tile" data-admin-view="rooms" data-admin-target="rooms-publication"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6 M21 18v-6a2 2 0 0 0-2-2H3 M3 15h18 M3 18v3 M21 18v3 M6 10V7h5v3 M13 10V7h5v3"/></svg><span>Publicera rumskamrater</span></strong><span class="ldv-admin-tile-description">Gör rumsfördelningen synlig för deltagarna.</span><span class="ldv-admin-tile-status" data-tile-status="publish-rooms" hidden></span></button></div></section>
+<section class="ldv-overview-group" aria-labelledby="overview-group-3"><h2 id="overview-group-3">Övergripande administration</h2><div class="ldv-admin-tiles"><button type="button" class="ldv-admin-tile" data-admin-view="settings" data-admin-target="trip-list-card"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12a2 2 0 0 1 2 2v11H4V9a2 2 0 0 1 2-2z M9 7V3h6v4 M8 10v7 M16 10v7 M7 20v2 M17 20v2"/></svg><span>Hantera resor</span></strong><span class="ldv-admin-tile-description">Administrera resor, import och export.</span></button><button type="button" class="ldv-admin-tile" data-admin-view="settings" data-admin-target="create-trip-section"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3z M7 3v6 M17 3v6 M3 11h18 M12 13v6 M9 16h6"/></svg><span>Skapa nästa resa</span></strong><span class="ldv-admin-tile-description">Skapa reseår och återanvänd deltagare.</span></button><button type="button" class="ldv-admin-tile" data-admin-view="profile-views"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M7 17v-5 M12 17V7 M17 17V4"/></svg><span>Statistik</span></strong><span class="ldv-admin-tile-description">Inloggning, ifyllda profiler och profilbesök.</span></button></div></section>
+</section>
+<section id="ldv-pane-participants" hidden><button type="button" class="admin-action secondary" data-admin-view="add">Ny deltagare</button></section>
+<section id="ldv-pane-rooms" hidden></section>
+<section id="ldv-pane-settings" class="ldv-admin-settings" hidden><section class="admin-card" id="trip-list-card" aria-labelledby="trip-list-title"><h2 id="trip-list-title">Alla resor</h2><p class="muted">Den resa du arbetar med i admin styr Deltagare, Rum, Veckoprogram, Meddelanden, Reseinformation och Import och export.</p><ul class="trip-list" id="trip-list"></ul><p id="trip-list-status" role="status"></p></section><section class="admin-card" id="trip-files-card" aria-labelledby="trip-files-title"><h2 id="trip-files-title">Import och export</h2><p class="muted">Gäller vald resa: <strong id="trip-files-trip">–</strong></p><div class="ldv-admin-actions"><button id="ldv-export-csv" type="button" class="admin-action secondary"><svg class="ldv-download-icon" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Exportera vald resa (CSV)</button><button id="ldv-export-xlsx" type="button" class="admin-action secondary">Exportera vald resa (Excel)</button></div>
+<details id="trip-import-section"><summary>Importera deltagare till vald resa</summary>
+<p>Utgå från en exporterad deltagarlista. Person-id kopplar varje rad till rätt profil. Nya personer behöver läggas till i registret först. Tomma fält lämnar tidigare värden kvar. Inloggningsadress ändras manuellt i admin.</p>
+<label>Välj deltagarfil (CSV eller Excel)<input id="trip-import-file" type="file" accept=".csv,.xlsx"></label>
+<button id="trip-import-preview" type="button">Förhandsgranska ändringar</button>
+<p id="trip-import-state" role="status"></p><ul id="trip-import-diff"></ul>
+<button id="trip-import-apply" type="button" hidden>Genomför import</button></details></section><section class="admin-card" id="create-trip-section" aria-labelledby="create-trip-title"><h2 id="create-trip-title">Ny resa</h2><form id="create-trip-form">
+<label>Reseår<input type="number" id="create-year" min="1900" max="9999" required></label>
+<label>Destination<input id="create-destination" maxlength="160" required></label>
+<label>Kopiera deltagare från<select id="create-source"></select></label>
+<fieldset id="create-people" hidden><legend>Välj deltagare som ska följa med som preliminära</legend><div class="people-tools"><button type="button" class="admin-action secondary" id="create-all">Markera alla</button><button type="button" class="admin-action secondary" id="create-none">Avmarkera alla</button><span id="create-count" aria-live="polite"></span></div></fieldset>
+<p>Den nya resan börjar stängd. Datum och rum fylls i separat.</p>
+<button id="create-submit" class="admin-action"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#admin-icon-add"/></svg><span>Skapa resa</span></button><p id="create-status" role="status"></p></form></section><details class="admin-card trip-tool" id="trip-copy-section"><summary>Kopiera deltagare till befintlig resa</summary><p class="muted">Återanvänd deltagare från en tidigare resa. Personprofiler och historik ändras inte. Målet måste redan finnas i reseregistret.</p><div class="ldv-copy-grid"><label for="copy-source">Kopiera från resa<select id="copy-source"><option value="">Välj källresa</option></select></label><label for="copy-target">Till resa<select id="copy-target"><option value="">Välj målresa</option></select></label></div><button id="copy-preview" type="button" class="admin-action secondary">Förhandsgranska deltagare</button><div id="copy-result" role="status" aria-live="polite"></div><button id="copy-confirm" type="button" hidden>Kopiera deltagare som preliminära</button></details><details class="admin-card trip-tool" id="historical-trip-section"><summary>Lägg till historisk resa</summary><form id="historical-trip-form"><label>Reseår<input id="historical-year" type="number" min="1900" required></label><label>Destination<input id="historical-destination" maxlength="160" required></label><p>Deltagarlista behövs inte. Resan registreras som stängd.</p><button class="admin-action" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#admin-icon-add"/></svg><span>Lägg till resa</span></button><p id="historical-status" role="status"></p></form></details>
+<div class="trip-controls trip-footer"><label for="trip">Vald resa i admin</label><select id="trip"><option value="">Välj resa</option></select><p class="muted">Välj en tidigare resa om du vill se eller administrera den.</p></div><section class="admin-card admin-editor access-control" id="access-status-card" aria-labelledby="access-status-title"><h2 id="access-status-title">Status just nu</h2><p class="admin-status" id="access-badge" data-state="draft"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-unpublish"/></svg><span>Stängd för deltagarna</span></p><p id="state" class="access-status" aria-live="polite">Läser status …</p><label class="access-switch" for="access-toggle"><input id="access-toggle" type="checkbox" role="switch" aria-labelledby="access-switch-label" aria-describedby="access-switch-help"><span class="access-track" aria-hidden="true"></span><span class="access-switch-text"><strong id="access-switch-label">Deltagarappen påslagen</strong><small id="access-switch-help">När den är på är appen öppen inom öppningsperioden.</small></span></label></section><svg class="admin-icon-defs" aria-hidden="true" focusable="false"><defs><symbol id="admin-icon-add" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol><symbol id="admin-icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5 M19 12a7 7 0 1 0-2 5"/></symbol><symbol id="admin-icon-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="admin-icon-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="admin-icon-note" viewBox="0 0 24 24"><path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M16 3v5h5"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="admin-icon-note-edit" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="admin-icon-person-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/></symbol><symbol id="admin-icon-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="admin-icon-todo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol><symbol id="admin-icon-edit" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20l-5 1z M14 6l4 4"/></symbol><symbol id="admin-icon-publish" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8z M11 13 21 3"/></symbol><symbol id="admin-icon-unpublish" viewBox="0 0 24 24"><path d="m3 3 18 18 M9 5.5a11 11 0 0 1 3-.5c6 0 10 7 10 7a18 18 0 0 1-3 3.7 M6 6.6A21 21 0 0 0 2 12s4 7 10 7a12 12 0 0 0 4.5-1 M10 10a3 3 0 0 0 4 4"/></symbol><symbol id="admin-icon-delete" viewBox="0 0 24 24"><path d="M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"/></symbol><symbol id="admin-icon-save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3z M7 3v6h9V3 M7 21v-8h10v8"/></symbol><symbol id="admin-icon-cancel" viewBox="0 0 24 24"><path d="m6 6 12 12 M18 6 6 18"/></symbol><symbol id="admin-icon-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20z M12 10v5 M12 18h.01"/></symbol><symbol id="admin-icon-up" viewBox="0 0 24 24"><path d="M12 19V5 M6 11l6-6 6 6"/></symbol><symbol id="admin-icon-down" viewBox="0 0 24 24"><path d="M12 5v14 M6 13l6 6 6-6"/></symbol><symbol id="admin-icon-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9z M5 15H4V4h11v1"/></symbol><symbol id="admin-icon-preview" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></symbol></defs></svg><section id="program-panel" class="admin-editor" aria-label="Veckoprogram">
+<div id="program-body"></div><p id="program-status" role="status"></p>
+<template id="program-list"><div>
+  <div class="admin-card program-summary">
+    <p class="admin-status" data-state hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-preview"/></svg><span></span></p>
+    <p class="muted" data-summary></p>
+    <div class="admin-card-actions">
+      <button type="button" class="admin-action secondary" data-action="add"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-add"/></svg><span>Ny programdag</span></button>
+      <button type="button" class="admin-action" data-action="publish"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-publish"/></svg><span>Publicera veckoprogram</span></button>
     </div>
-    <div>
-      <h4>Visningar dag för dag</h4>
-      <div class="profile-views-toolbar">
-        <button id="profile-views-prev" type="button" aria-label="Föregående månad">‹</button>
-        <span id="profile-views-month" aria-live="polite"></span>
-        <button id="profile-views-next" type="button" aria-label="Nästa månad">›</button>
-      </div>
-      <div id="profile-views-calendar" class="profile-views-calendar" aria-label="Kalender"></div>
-      <h4 id="profile-views-date">Välj en dag</h4>
-      <ul id="profile-views-day-list"></ul>
-    </div>
+  </div>
+  <div data-days></div>
+</div></template>
+<template id="program-day"><article class="admin-card program-day">
+  <h2 data-title></h2>
+  <p class="program-date" data-date></p>
+  <ul class="program-items"></ul>
+  <div class="admin-card-actions">
+    <button type="button" class="admin-action secondary" data-action="edit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-edit"/></svg><span>Redigera</span></button>
+    <button type="button" class="admin-action secondary" data-action="copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-copy"/></svg><span>Kopiera dag</span></button>
+    <button type="button" class="admin-action secondary admin-action-danger" data-action="delete"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-delete"/></svg><span>Ta bort</span></button>
+  </div>
+</article></template>
+<template id="program-item"><li><strong data-time></strong><span data-activity></span></li></template>
+<template id="program-edit"><form class="admin-card program-edit" novalidate>
+  <h2 data-heading tabindex="-1"></h2>
+  <label>Datum<input name="date" type="date" required></label>
+  <label>Rubrik som deltagarna ser<input name="title" required placeholder="Till exempel Måndag eller Söndag – avresa"></label>
+  <fieldset class="program-activities"><legend>Aktiviteter</legend>
+    <div class="activity-head" aria-hidden="true"><span>Tid</span><span>Aktivitet</span></div>
+    <ol data-activities></ol>
+    <button type="button" class="admin-action secondary" data-action="add-item"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-add"/></svg><span>Lägg till aktivitet sist</span></button>
+  </fieldset>
+  <div class="admin-card-actions">
+    <button type="button" class="admin-action secondary" data-action="cancel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-cancel"/></svg><span>Avbryt</span></button>
+    <button type="submit" class="admin-action" data-action="save"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-save"/></svg><span>Spara utkast</span></button>
+  </div>
+</form></template>
+<template id="program-activity"><li class="activity-row">
+  <label><span class="ldv-visually-hidden" data-time-label>Tid</span><input name="time" required inputmode="decimal" autocomplete="off"></label>
+  <label><span class="ldv-visually-hidden" data-activity-label>Aktivitet</span><input name="activity" required autocomplete="off"></label>
+  <div class="activity-tools">
+    <button type="button" class="admin-action secondary admin-icon-button" data-action="up"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-up"/></svg></button>
+    <button type="button" class="admin-action secondary admin-icon-button" data-action="down"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-down"/></svg></button>
+    <button type="button" class="admin-action secondary admin-icon-button" data-action="insert"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-add"/></svg></button>
+    <button type="button" class="admin-action secondary admin-icon-button admin-action-danger" data-action="remove"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-delete"/></svg></button>
+  </div>
+</li></template>
+<template id="program-retry"><button type="button" class="admin-action" data-action="reload"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-refresh"/></svg><span>Hämta senaste version</span></button></template>
+</section><section class="admin-editor" id="notice-panel" aria-label="Viktiga meddelanden"><div id="notice-list"></div><p id="notice-status" role="status"></p>
+<template id="notice-new">
+<button class="admin-action" type="button" data-action="new"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-add"/></svg><span>Nytt meddelande</span></button>
+</template>
+<template id="notice-empty">
+<p>Inga meddelanden för resan.</p>
+</template>
+<template id="notice-reload">
+<button class="admin-action" type="button" data-action="reload"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-refresh"/></svg><span>Hämta senaste version</span></button>
+</template>
+<template id="notice-retry">
+<button class="admin-action" type="button" data-action="retry"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-refresh"/></svg><span>Försök igen</span></button>
+</template>
+<template id="notice-preview">
+<article class="ldv-notice"><strong data-level></strong><p data-text></p></article>
+</template>
+<template id="notice-card">
+<article class="admin-card notice-card">
+  <p class="admin-status" data-state><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href=""/></svg><span></span></p>
+  <div class="notice-version" data-published hidden><p class="notice-version-label">Visas nu för deltagarna</p></div>
+  <div class="notice-version" data-draft><p class="notice-version-label" hidden>Ditt utkast</p></div>
+  <div class="admin-card-actions">
+    <button class="admin-action" type="button" data-action="publish"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-publish"/></svg><span>Publicera</span></button>
+    <button class="admin-action secondary" type="button" data-action="edit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-edit"/></svg><span>Redigera</span></button>
+    <button class="admin-action secondary" type="button" data-action="unpublish"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-unpublish"/></svg><span>Avpublicera</span></button>
+    <button class="admin-action secondary admin-action-danger" type="button" data-action="delete"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-delete"/></svg><span>Ta bort</span></button>
+  </div>
+</article>
+</template>
+<template id="notice-editor">
+<form class="admin-card notice-editor">
+  <h2 data-title tabindex="-1"></h2>
+  <div class="notice-version" data-published hidden><p class="notice-version-label">Visas nu för deltagarna</p></div>
+  <fieldset class="notice-levels">
+    <legend>Kategori</legend>
+    <label><input type="radio" name="notice-level" value="general"><span class="notice-level-option" data-level="general">Allmänt</span></label>
+    <label><input type="radio" name="notice-level" value="change"><span class="notice-level-option" data-level="change">Ändring</span></label>
+    <label><input type="radio" name="notice-level" value="important"><span class="notice-level-option" data-level="important">Viktigt</span></label>
+    <label><input type="radio" name="notice-level" value="urgent"><span class="notice-level-option" data-level="urgent">Akut</span></label>
+  </fieldset>
+  <div class="ldv-notice notice-input" data-box><strong data-level aria-hidden="true"></strong><textarea rows="4" maxlength="1000" required aria-label="Meddelandetext" aria-describedby=""></textarea></div>
+  <p class="notice-count" data-count></p>
+  <div class="admin-card-actions">
+    <button class="admin-action secondary" type="button" data-action="cancel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-cancel"/></svg><span>Avbryt</span></button>
+    <button class="admin-action secondary" type="button" data-action="save"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-save"/></svg><span>Spara utkast</span></button>
+    <button class="admin-action" type="button" data-action="publish"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-publish"/></svg><span>Publicera</span></button>
+  </div>
+</form>
+</template>
+</section><details id="itinerary-editor" aria-label="Reseinformation"><summary>Reseinformation</summary>
+<div class="admin-editor" id="travel-panel">
+<div class="admin-card travel-summary">
+  <p class="admin-status" id="itinerary-state" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-preview"/></svg><span></span></p>
+  <p class="muted" id="itinerary-intro">Korten visas under Resinformation i deltagarappen. Kort utan egen text visar appens standardtext. Kort med egen text ingår också i den sparade offlinekopian.</p>
+  <div class="admin-card-actions">
+    <button type="button" class="admin-action secondary" id="itinerary-load" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-refresh"/></svg><span>Hämta senaste version</span></button>
+    <button type="button" class="admin-action secondary" id="itinerary-save" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-save"/></svg><span>Spara utkast</span></button>
+    <button type="button" class="admin-action" id="itinerary-publish" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-publish"/></svg><span>Publicera reseinformation</span></button>
+  </div>
+</div>
+<p id="itinerary-status" role="status"></p>
+<div id="itinerary-fields"></div>
+<template id="travel-section-template"><article class="admin-card travel-section">
+  <h2 data-title></h2>
+  <p class="travel-source" data-source></p>
+  <div class="travel-fields" data-fields>
+    <label>Underrubrik, visas under rubriken<input data-subtitle></label>
+    <label>Text, ett stycke per rad<textarea data-lines rows="6"></textarea></label>
+  </div>
+  <p class="travel-preview-label">Så ser deltagarna kortet</p>
+  <details class="card travel-card" open data-preview><summary><span data-preview-title></span><small data-preview-subtitle></small></summary><div class="travel-content" data-preview-content></div></details>
+  <div class="admin-card-actions">
+    <button type="button" class="admin-action secondary" data-add><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-edit"/></svg><span>Skriv egen text</span></button>
+    <button type="button" class="admin-action secondary admin-action-danger" data-reset><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-refresh"/></svg><span>Använd standardtexten</span></button>
+  </div>
+</article></template>
+</div></details><section class="admin-card admin-editor" id="access-period" aria-label="Öppningsperiod" aria-labelledby="access-period-title"><h2 id="access-period-title">Öppningsperiod för vald resa</h2><form id="period-form" novalidate><p class="muted">Alla tider anges i lokal tid för St. Anton.</p><p class="period-summary" id="period-summary" aria-live="polite"></p><label class="period-field">Appen öppnar<input type="datetime-local" name="opens" required aria-describedby="period-hint-opens period-error-opens"><small class="field-hint" id="period-hint-opens">Från när deltagarna kan öppna appen.</small><small class="field-error" id="period-error-opens" hidden></small></label><label class="period-field">Avresa<input type="datetime-local" name="departure" required aria-describedby="period-hint-departure period-error-departure"><small class="field-hint" id="period-hint-departure">Resans första dag.</small><small class="field-error" id="period-error-departure" hidden></small></label><label class="period-field">Hemkomst<input type="datetime-local" name="return" required aria-describedby="period-hint-return period-error-return"><small class="field-hint" id="period-hint-return">Rumskamrater visas fram till hemkomst.</small><small class="field-error" id="period-error-return" hidden></small></label><label class="period-field">Appen stänger<input type="datetime-local" name="closes" required aria-describedby="period-hint-closes period-error-closes"><small class="field-hint" id="period-hint-closes">Senast 7 dygn efter hemkomst.</small><small class="field-error" id="period-error-closes" hidden></small></label><div class="admin-card-actions"><button type="button" class="admin-action secondary" id="period-reload" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-refresh"/></svg><span>Läs in perioden igen</span></button><button type="submit" class="admin-action" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-save"/></svg><span>Spara öppningsperiod</span></button></div><p id="period-status" role="status"></p></form></section></section>
+<div id="ldv-pane-add" class="ldv-admin-tabpane" hidden><section class="ldv-add-inline" aria-labelledby="admin-view-title"><p class="muted">Lägg till en person i registret. Du kan sedan välja om personen ska delta i den aktuella resan.</p><form id="add-person"><label for="first">Förnamn</label><input id="first" required><label for="last">Efternamn</label><input id="last" required><label for="person-email">E-post (valfritt)</label><input id="person-email" type="email"><label for="person-phone">Telefon (valfritt)</label><input id="person-phone"><div class="profile-actions"><button type="submit">Lägg till person</button><button id="add-clear" type="reset" class="admin-action secondary">Rensa formuläret</button></div></form></section></div>
+<section id="ldv-pane-profile-views" class="admin-editor" hidden>
+<section class="admin-card" id="stats-people-card" aria-labelledby="stats-people-title"><h2 id="stats-people-title">Deltagarna</h2><p class="muted">Bekräftade deltagare på vald resa. Uppgifterna finns redan i appen och registret. Inget nytt samlas in. Senaste inloggning gäller kontot och kan vara från en tidigare resa. Därför räknas bara inloggningar efter att appen öppnade för resan.</p><dl class="stats-summary" id="stats-summary"></dl><p id="stats-people-status" role="status"></p><div class="stats-table-wrap"><table class="stats-table" id="stats-people-table" hidden><thead><tr><th scope="col">Namn</th><th scope="col">Senaste inloggning</th><th scope="col">Bild</th><th scope="col">Presentation</th><th scope="col">Skidkläder</th><th scope="col">Zoo</th><th scope="col">Profilbesök</th></tr></thead><tbody id="stats-people"></tbody></table></div><div class="admin-card-actions"><button type="button" class="admin-action secondary" id="profile-views-refresh"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-refresh"/></svg><span>Uppdatera</span></button></div></section>
+<section class="admin-card" id="stats-views-card" aria-labelledby="stats-views-title"><h2 id="stats-views-title">Profilbesök</h2><p class="muted" id="stats-views-help">Ett besök räknas varje gång en deltagare öppnar en annan deltagares profil i appen. Bara antal per profil och dag sparas, inte vem som tittade.</p><p id="profile-views-status" role="status">Välj en resa för att se statistiken.</p>
+<div class="ldv-admin-profile-summary"><h3>Mest besökta profiler</h3><label for="dashboard-profile-range">Period</label><select id="dashboard-profile-range"><option value="all">Hela resan</option><option value="today">I dag</option></select><p id="dashboard-profile-status" role="status"></p><ol id="dashboard-profile-list"></ol></div>
+<h3>Besök dag för dag</h3>
+<div class="profile-views-toolbar"><button id="profile-views-prev" type="button" class="admin-action secondary stats-month-button" data-ldv-action-ready="1" aria-label="Föregående månad"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-left"/></svg></button><span id="profile-views-month" aria-live="polite"></span><button id="profile-views-next" type="button" class="admin-action secondary stats-month-button" data-ldv-action-ready="1" aria-label="Nästa månad"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-right"/></svg></button></div>
+<div id="profile-views-calendar" class="profile-views-calendar" aria-label="Kalender"></div>
+<h3 id="profile-views-date">Välj en dag</h3>
+<ul id="profile-views-day-list"></ul>
+</section>
+</section>
+<section id="ldv-pane-zoo" class="admin-editor" hidden>
+<section class="admin-card" id="zoo-status-card" aria-labelledby="zoo-status-title"><h2 id="zoo-status-title">Status just nu</h2><p class="admin-status" id="zoo-badge" data-state="draft"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-unpublish"/></svg><span>Läser …</span></p><p id="zoo-state" aria-live="polite">Läser tävlingen …</p><dl class="zoo-facts" id="zoo-facts"></dl><div class="admin-card-actions"><button type="button" class="admin-action secondary" id="zoo-refresh"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-refresh"/></svg><span>Uppdatera</span></button><a class="btn admin-action secondary" href="./index.html" id="zoo-try"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-preview"/></svg><span>Prova tävlingen i deltagarappen</span></a></div><p class="muted" id="zoo-try-help">Som admin kan du spela alla omgångar direkt under The Zoo i deltagarappen. Testpoängen räknas separat och syns inte här.</p></section>
+<section class="admin-card" aria-labelledby="zoo-rounds-title"><h2 id="zoo-rounds-title">Omgångar</h2><ol class="zoo-rounds" id="zoo-rounds"></ol></section>
+<section class="admin-card" aria-labelledby="zoo-board-title"><h2 id="zoo-board-title">Topplista</h2><p class="muted" id="zoo-board-note"></p><div class="zoo-table-wrap"><table class="zoo-table" id="zoo-board-table"><thead><tr><th scope="col">Plats</th><th scope="col">Namn</th><th scope="col">Poäng</th><th scope="col">Per omgång</th></tr></thead><tbody id="zoo-board"></tbody></table></div><p id="zoo-board-empty" hidden>Ingen har svarat ännu.</p></section>
+<section class="admin-card" aria-labelledby="zoo-waiting-title"><h2 id="zoo-waiting-title">Inte börjat</h2><p class="muted" id="zoo-waiting-note">Bekräftade deltagare som inte har svarat på något porträtt.</p><ul class="zoo-names" id="zoo-waiting"></ul></section>
+<section class="admin-card" aria-labelledby="zoo-near-title"><h2 id="zoo-near-title">Svar nära rätt namn</h2><p class="muted">Underkända svar som liknar förnamnet eller smeknamnet. Använd listan för att hitta namnvarianter som saknas. Poängen ändras inte här.</p><div class="zoo-table-wrap"><table class="zoo-table" id="zoo-near-table"><thead><tr><th scope="col">Svar</th><th scope="col">Rätt namn</th><th scope="col">Antal</th></tr></thead><tbody id="zoo-near"></tbody></table></div><p id="zoo-near-empty" hidden>Inga underkända svar ligger nära rätt namn.</p></section>
+<p id="zoo-status" role="status"></p>
+</section>
+<section class="admin-section" id="participants-section"><div class="ldv-search-above-list"><label for="person-search" class="ldv-search-label"><span class="ldv-visually-hidden">Sök deltagare</span><input id="person-search" type="search" placeholder="Sök deltagare" aria-label="Sök deltagare"></label></div><div class="toolbar"><fieldset class="ldv-person-filter" aria-label="Visa deltagare"><legend class="ldv-visually-hidden">Visa deltagare</legend><div class="ldv-person-filter-options"><label><input type="radio" name="person-filter" value="all" checked><span data-filter-count="all">Alla (–)</span></label><label><input type="radio" name="person-filter" value="selected"><span data-filter-count="selected">Med på resan (–)</span></label><label><input type="radio" name="person-filter" value="unselected"><span data-filter-count="unselected">Ej med (–)</span></label><label><input type="radio" name="person-filter" value="rookies"><span data-filter-count="rookies">Rookies (–)</span></label><label><input type="radio" name="person-filter" value="paid"><span data-filter-count="paid">Ej klar (–)</span></label></div></fieldset></div><details class="admin-card ldv-duplicates" id="duplicates-card"><summary>Dubblettkontroll i personregistret</summary><p class="muted">Hitta personer som finns flera gånger i personregistret, till exempel efter en import. Poster med samma namn visas sida vid sida. Inget ändras eller raderas här.</p><button type="button" id="duplicates-scan">Sök dubbletter i personregistret</button><div id="duplicates-result" aria-live="polite"></div></details><p id="people-count" class="count" aria-live="polite"></p><div class="person-head" aria-hidden="true"><span class="person-head-toggle">Med</span><span class="person-head-name">Namn</span><span>Klar</span><span><span class="person-head-long">Anteckning</span><span class="person-head-short">Ant.</span></span><span>Ändra</span></div><div id="people-list" role="group" aria-label="Deltagare">Välj resa ovan.</div><div id="view-overlay" class="profile-overlay hidden"><section class="profile-panel compact-view" role="dialog" aria-modal="true" aria-labelledby="view-title"><button id="view-close" class="profile-close secondary" type="button" aria-label="Stäng">×</button><h2 id="view-title">Personuppgifter</h2><div id="view-avatar"></div><div id="view-content"></div><div class="profile-actions"><button type="button" id="view-edit">Redigera person</button><button type="button" id="view-done" class="admin-action secondary">Stäng</button></div></section></div><dialog id="admin-photo-dialog" aria-labelledby="admin-photo-dialog-title"><div class="ldv-photo-dialog-head"><h2 id="admin-photo-dialog-title">Redigera profilbild</h2><button id="admin-photo-close" type="button" aria-label="Stäng bildredigering">×</button></div><p class="muted" id="admin-photo-intro">Byt bild eller justera utsnittet av den befintliga bilden.</p><img id="admin-photo-current" class="avatar avatar-large" alt="Nuvarande profilbild"><div class="ldv-photo-dialog-actions"><div id="admin-photo-pick"><label for="avatar-file">Välj ny bild (JPG, PNG eller WebP, max 5 MB)</label><div class="ldv-avatar-file-row"><input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Välj profilbild"></div></div><div id="admin-photo-editor" hidden><p class="muted">Dra bilden för att centrera ansiktet och zooma för att justera den runda profilbilden.</p><canvas id="admin-photo-canvas" width="280" height="280" aria-label="Runt profilutsnitt" data-ldv-layout="ldv-static-1-3"></canvas><label for="admin-photo-zoom">Zoom</label><input id="admin-photo-zoom" type="range" min="1" max="3" step=".05" value="1" data-ldv-layout="ldv-static-1-4"></div><div id="admin-photo-edit-actions" hidden><button id="avatar-upload" type="button" class="secondary" hidden>Spara bild</button><button id="admin-photo-reset" type="button" class="secondary">Återställ</button><button id="admin-photo-edit-cancel" type="button" class="secondary">Avbryt</button></div><p id="admin-photo-status" role="status" aria-live="polite"></p><div class="ldv-photo-dialog-button-row" id="admin-photo-default-actions"><button id="admin-photo-adjust" type="button" class="secondary">Ändra utsnitt</button><button id="admin-photo-cancel" type="button" class="secondary">Avbryt</button><button id="avatar-remove" type="button" class="danger">Ta bort bild</button></div></div></dialog><div id="profile-overlay" class="profile-overlay hidden"><section id="profile-panel" class="profile-panel" role="dialog" aria-modal="true" aria-labelledby="profile-title"><button id="profile-close" type="button" class="profile-close secondary" aria-label="Stäng personprofil">×</button><h2 id="profile-title">Redigera person</h2><form id="profile-form"><input type="hidden" id="profile-id"><div class="avatar-editor ldv-admin-avatar-summary"><img id="profile-avatar" class="avatar avatar-large" alt="Profilbild"><button id="admin-photo-open" type="button" class="secondary">Ändra bild</button></div><div class="ldv-admin-name-row"><div><label for="profile-first">Förnamn</label><input id="profile-first" required></div><div><label for="profile-last">Efternamn</label><input id="profile-last" required></div><div><label for="profile-nickname">Smeknamn</label><input id="profile-nickname"></div></div><label for="profile-admin-note">Adminnotering <small class="admin-note-hint">Endast administratörer · max 200 tecken</small></label><input id="profile-admin-note" type="text" maxlength="200" placeholder="Kort intern notering om personen"><label for="profile-gender">Kön</label><select id="profile-gender"><option value="">Ej angivet</option><option value="Kvinna">Kvinna</option><option value="Man">Man</option><option value="Annat">Annat</option></select><label for="profile-email">E-post</label><input id="profile-email" type="email"><label for="profile-phone">Telefon</label><input id="profile-phone"><label for="profile-bio">Vem är du?</label><textarea id="profile-bio"></textarea><label for="profile-helmet">Färg på din hjälm</label><input id="profile-helmet"><label for="profile-jacket">Färg på din jacka</label><input id="profile-jacket"><label for="profile-pants">Färg på dina byxor</label><input id="profile-pants"><h3>Tidigare LDV-resor</h3><p id="history-summary" class="history-status" aria-live="polite"></p><p id="history-feedback" class="history-feedback" role="status" aria-live="polite"></p><div id="history-list">Läser resehistorik …</div><div class="profile-actions"><button id="profile-cancel" type="button" class="secondary">Avbryt</button><button type="submit">Spara</button></div><p id="profile-trip-feedback" role="status" aria-live="polite"></p></form><section class="profile-danger" aria-labelledby="profile-danger-title"><h3 id="profile-danger-title">Radera från personregistret</h3><p>Personen tas bort permanent ur personregistret, med alla deltaganden, tidigare resor och rumsplaceringar. Det går inte att ångra.</p><p class="muted">Ska personen bara inte följa med på den här resan? Stäng dialogen och slå av <strong>Med</strong> i deltagarlistan.</p><button id="profile-delete" type="button" class="danger">Radera från registret</button></section></section></section><section class="admin-section admin-editor" id="rooms-section" aria-labelledby="admin-view-title"><p class="muted">Endast för reseledningen. Välj Ändra vid en deltagare för att ange rum och rumskompis.</p>
+<section class="admin-card rooms-publication" id="rooms-publication" aria-labelledby="rooms-publication-title">
+  <h2 id="rooms-publication-title">Publicering</h2>
+  <p class="admin-status" id="rooms-state" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-preview"/></svg><span></span></p>
+  <p class="muted">Alla med samma rumsnummer ser varandra som rumskamrater, även tre eller fler. Utan rumsnummer gäller två personer som har valt varandra.</p>
+  <p id="rooms-publish-status" role="status"></p>
+  <details id="rooms-pairs" hidden><summary><span>Rum som visas för deltagarna (<span id="rooms-pair-count">0</span>)</span></summary><ul id="rooms-pair-preview"></ul></details>
+  <div class="admin-card-actions">
+    <button type="button" class="admin-action" id="rooms-publish" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-publish"/></svg><span>Publicera för deltagarna</span></button>
+    <button type="button" class="admin-action secondary admin-action-danger" id="rooms-unpublish" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-unpublish"/></svg><span>Dölj för deltagarna</span></button>
   </div>
 </section>
-<section class="admin-section" id="participants-section"><div class="toolbar"><fieldset class="ldv-person-filter" aria-label="Visa deltagare"><legend>Visa</legend><div class="ldv-person-filter-options"><label><input type="radio" name="person-filter" value="selected" checked>Med på resan</label><label><input type="radio" name="person-filter" value="all">Alla</label><label><input type="radio" name="person-filter" value="unselected">Ej med</label></div></fieldset></div><div class="card" hidden data-legacy-admin-tool="true" style="box-shadow:none;border:1px solid #d5e1f0;margin:18px 0;padding:16px"><h3>Dubblettkontroll</h3><p class="muted">Granska poster med samma namn sida vid sida. Även liknande namn kan sökas. Ingen information ändras eller raderas här.</p><button type="button" id="duplicates-scan">Sök dubbletter i personregistret</button><div id="duplicates-result" aria-live="polite"></div></div><div class="card" hidden data-legacy-admin-tool="true" style="box-shadow:none;border:1px solid #d5e1f0;margin:18px 0;padding:16px"><h3>Importera deltagare från CSV <small>v2.5</small></h3><p class="muted">Importen sker via din administratörsinloggning. Filen skickas inte till GitHub. Befintliga personer matchas på fullständigt namn. Resehistorik ändras inte automatiskt.</p><label for="csv-import">Välj LDV-importfil (.csv)<input type="file" id="csv-import" accept=".csv,text/csv"></label><div id="csv-preview" aria-live="polite"></div><button id="csv-check" type="button" class="secondary" disabled>Jämför resehistorik med Supabase</button><div id="csv-history-results" aria-live="polite"></div><button id="csv-run" type="button" disabled>Importera matchade deltagare</button></div><p id="people-count" class="count" aria-live="polite"></p><div class="ldv-search-above-list"><label for="person-search" class="ldv-search-label"><span class="ldv-visually-hidden">Sök deltagare</span><input id="person-search" type="search" placeholder="Sök deltagare" aria-label="Sök deltagare"></label></div><div id="people-list" role="group" aria-label="Deltagare">Välj resa ovan.</div><div id="view-overlay" class="profile-overlay hidden"><section class="profile-panel compact-view" role="dialog" aria-modal="true" aria-labelledby="view-title"><button id="view-close" class="profile-close secondary" type="button" aria-label="Stäng">×</button><h3 id="view-title">Personuppgifter</h3><div id="view-avatar"></div><div id="view-content"></div><div class="profile-actions"><button type="button" id="view-edit">Redigera person</button><button type="button" id="view-done" class="secondary">Stäng</button></div></section></div><dialog id="admin-photo-dialog" aria-labelledby="admin-photo-dialog-title"><div class="ldv-photo-dialog-head"><h3 id="admin-photo-dialog-title">Redigera profilbild</h3><button id="admin-photo-close" type="button" aria-label="Stäng bildredigering">×</button></div><p class="muted" id="admin-photo-intro">Byt bild eller justera utsnittet av den befintliga bilden.</p><img id="admin-photo-current" class="avatar avatar-large" alt="Nuvarande profilbild"><div class="ldv-photo-dialog-actions"><div id="admin-photo-pick"><label for="avatar-file">Välj ny bild (JPG, PNG eller WebP, max 5 MB)</label><div class="ldv-avatar-file-row"><input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Välj profilbild"></div></div><div id="admin-photo-editor" hidden><p class="muted">Dra bilden för att centrera ansiktet och zooma för att justera den runda profilbilden.</p><canvas id="admin-photo-canvas" width="280" height="280" aria-label="Runt profilutsnitt" style="display:block;width:min(100%,280px);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;margin:12px auto;background:#dce7f6"></canvas><label for="admin-photo-zoom">Zoom</label><input id="admin-photo-zoom" type="range" min="1" max="3" step=".05" value="1" style="width:100%"></div><div id="admin-photo-edit-actions" hidden><button id="avatar-upload" type="button" class="secondary" hidden>Spara bild</button><button id="admin-photo-reset" type="button" class="secondary">Återställ</button><button id="admin-photo-edit-cancel" type="button" class="secondary">Avbryt</button></div><p id="admin-photo-status" role="status" aria-live="polite"></p><div class="ldv-photo-dialog-button-row" id="admin-photo-default-actions"><button id="admin-photo-adjust" type="button" class="secondary">Ändra utsnitt</button><button id="admin-photo-cancel" type="button" class="secondary">Avbryt</button><button id="avatar-remove" type="button" class="danger">Ta bort bild</button></div></div></dialog><div id="profile-overlay" class="profile-overlay hidden"><section id="profile-panel" class="profile-panel" role="dialog" aria-modal="true" aria-labelledby="profile-title"><button id="profile-close" type="button" class="profile-close secondary" aria-label="Stäng personprofil">×</button><h3 id="profile-title">Redigera person</h3><form id="profile-form"><input type="hidden" id="profile-id"><div class="avatar-editor ldv-admin-avatar-summary"><img id="profile-avatar" class="avatar avatar-large" alt="Profilbild"><button id="admin-photo-open" type="button" class="secondary">Ändra bild</button></div><div class="ldv-admin-name-row"><div><label for="profile-first">Förnamn</label><input id="profile-first" required></div><div><label for="profile-last">Efternamn</label><input id="profile-last" required></div><div><label for="profile-nickname">Smeknamn</label><input id="profile-nickname"></div></div><label for="profile-admin-note">Adminnotering <small class="admin-note-hint">Endast administratörer · max 200 tecken</small></label><input id="profile-admin-note" type="text" maxlength="200" placeholder="Kort intern notering om personen"><label for="profile-gender">Kön</label><select id="profile-gender"><option value="">Ej angivet</option><option value="Kvinna">Kvinna</option><option value="Man">Man</option><option value="Annat">Annat</option></select><label for="profile-email">E-post</label><input id="profile-email" type="email"><label for="profile-phone">Telefon</label><input id="profile-phone"><label for="profile-bio">Vem är du?</label><textarea id="profile-bio"></textarea><label for="profile-helmet">Färg på din hjälm</label><input id="profile-helmet"><label for="profile-jacket">Färg på din jacka</label><input id="profile-jacket"><label for="profile-pants">Färg på dina byxor</label><input id="profile-pants"><h4>Tidigare LDV-resor</h4><p id="history-summary" class="history-status" aria-live="polite"></p><p id="history-feedback" class="history-feedback" role="status" aria-live="polite"></p><div id="history-list">Läser resehistorik …</div><div class="profile-actions"><button type="submit">Spara</button><button id="profile-cancel" type="button" class="secondary">Avbryt</button><button id="profile-trip-remove" type="button" class="secondary" hidden>Ta bort från resan</button><button id="profile-trip-add" type="button" class="secondary" hidden>Lägg till på resan</button><button id="profile-delete" type="button" class="danger">Radera</button></div><p id="profile-trip-feedback" role="status" aria-live="polite"></p></form></section></section><section class="admin-section" id="rooms-section"><h3>Rum</h3><p class="muted">Endast för reseledningen. Välj en deltagare för att ange rum och eventuell rumskompis.</p><p id="rooms-summary" class="count"></p><div id="rooms-list"></div></section><div id="room-overlay" class="profile-overlay hidden"><section id="room-editor" class="profile-panel compact-view" role="dialog" aria-modal="true" aria-labelledby="room-editor-title"><button id="room-close" type="button" class="profile-close secondary" aria-label="Stäng">×</button><h3 id="room-editor-title">Redigera rum</h3><form id="room-form"><input type="hidden" id="room-person"><div class="room-grid"><label for="room-label">Rum / rumsnummer<input id="room-label" placeholder="Exempel: 204"></label><label for="room-mate">Rumskompis<select id="room-mate"><option value="">Ingen vald</option></select></label></div><div class="profile-actions"><button type="submit">Spara rumsplacering</button><button type="button" class="secondary" id="room-cancel">Avbryt</button></div></form></section></div><details class="admin-section" id="trip-copy-section"><summary>Förbered nästa resa</summary><p class="muted">Återanvänd deltagare från en tidigare resa. Personprofiler och historik ändras inte. Målet måste redan finnas i reseregistret.</p><div class="ldv-copy-grid"><label for="copy-source">Kopiera från resa<select id="copy-source"><option value="">Välj källresa</option></select></label><label for="copy-target">Till resa<select id="copy-target"><option value="">Välj målresa</option></select></label></div><button id="copy-preview" type="button" class="secondary">Förhandsgranska deltagare</button><div id="copy-result" role="status" aria-live="polite"></div><button id="copy-confirm" type="button" hidden>Kopiera deltagare som preliminära</button><p class="muted">För att skapa ett helt nytt reseår behöver vi först lägga till ett säkert administratörsanrop i Supabase.</p></details><div class="ldv-admin-actions"><button id="ldv-export-csv" type="button" class="secondary">Exportera vald resa (CSV) <svg class="ldv-download-icon" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button><span class="muted">Exporterar deltagarna på vald resa. Filen kan öppnas i Excel.</span></div><div class="trip-controls trip-footer"><label for="trip">Byt resa</label><select id="trip"><option value="">Välj resa</option></select><p class="muted">Välj en tidigare resa om du vill se eller administrera den.</p></div><div class="access-control"><div><strong>LDV-appen</strong><div id="state" class="access-status" aria-live="polite">Läser status …</div></div><label class="access-switch" for="access-toggle"><input id="access-toggle" type="checkbox" role="switch" aria-label="LDV-appen online eller offline"><span class="access-track"></span></label></div><button id="logout" type="button" class="secondary">Logga ut</button></div>
-<div id="ldv-admin-auth-links"><a href="./index.html"><svg class="ldv-auth-link-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>LDV-appen</span></a><button id="forgot" type="button"><svg class="ldv-auth-link-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Glömt lösenord?</span></button></div></div></main>
-<button id="ldv-admin-menu-open" class="ldv-admin-menu-open" type="button" aria-label="Öppna menyn" aria-expanded="false"><span aria-hidden="true" class="ldv-admin-menu-symbol">☰</span><span class="ldv-admin-menu-label">Meny</span></button>
-<div id="ldv-admin-menu-backdrop" class="ldv-admin-menu-backdrop" hidden></div>
-<nav id="ldv-admin-menu-sheet" class="ldv-admin-menu-sheet" aria-label="Snabbmeny" hidden>
-<a href="./index.html"><svg class="ldv-admin-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Till LDV-appen</span></a>
-<button type="button" data-admin-tab="add"><svg class="ldv-admin-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ny deltagare</span></button>
-<button type="button" data-admin-tab="rooms"><svg class="ldv-admin-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v16M3 17h18v4M3 13h18a2 2 0 0 1 2 2v2H3v-4z"/><path d="M5 9h5a2 2 0 0 1 2 2v2H3v-2a2 2 0 0 1 2-2z"/></svg><span>Rum</span></button>
-<button type="button" data-admin-tab="participants"><svg class="ldv-admin-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></svg><span>Deltagare</span></button>
-<a href="https://www.facebook.com/messages/t/1690635464370920" id="ldv-admin-messenger-link" target="_blank" rel="noopener noreferrer" aria-label="Reseledningen Messenger"><svg class="ldv-admin-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L3 21l1.8-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="m7.5 13 3.1-3.3 2.6 2.3 3.3-3"/></svg><span>Reseledningen Messenger</span></a>
-<button type="button" id="ldv-admin-menu-logout"><svg class="ldv-admin-menu-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Logga ut</span></button>
-</nav><button id="ldv-admin-menu-close" type="button" aria-label="Stäng menyn" hidden>×</button>
-<script>
-(function(){
- const menuButton=document.getElementById('ldv-admin-menu-open'),menuSheet=document.getElementById('ldv-admin-menu-sheet'),menuBackdrop=document.getElementById('ldv-admin-menu-backdrop');
- const menuClose=document.getElementById('ldv-admin-menu-close');function setMenu(open){menuSheet.hidden=!open;menuBackdrop.hidden=!open;menuClose.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.querySelector('.ldv-admin-menu-symbol').textContent='☰'}menuClose.addEventListener('click',()=>setMenu(false));
- menuButton.addEventListener('click',()=>setMenu(menuSheet.hidden));menuBackdrop.addEventListener('click',()=>setMenu(false));
- document.getElementById('ldv-admin-menu-logout').addEventListener('click',()=>{setMenu(false);document.getElementById('logout')?.click()});
- menuSheet.querySelectorAll('[data-admin-tab]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('ldv-tab-'+button.dataset.adminTab)?.click();setMenu(false);window.scrollTo({top:0,behavior:'smooth'})}));
- document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-})();
-</script>
-<script>
-(function(){
- const panes=['participants','rooms','add','profile-views'];
- const sections=[document.getElementById('participants-section'),document.getElementById('rooms-section'),null];
- sections.forEach((section,i)=>{if(section)document.getElementById('ldv-pane-'+panes[i]).appendChild(section)});
- for(const id of ['participants-section','rooms-section']){const section=document.getElementById(id);if(section)section.open=true}
- function activate(index,focus){
-  panes.forEach((name,i)=>{const tab=document.getElementById('ldv-tab-'+name),pane=document.getElementById('ldv-pane-'+name),active=i===index;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;pane.hidden=!active});
-  if(panes[index]==='profile-views') document.getElementById('ldv-pane-profile-views').dispatchEvent(new Event('profile-views-open'));
-  if(focus)document.getElementById('ldv-tab-'+panes[index]).focus();
- }
- panes.forEach((name,i)=>{const tab=document.getElementById('ldv-tab-'+name);tab.addEventListener('click',()=>activate(i,false));tab.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?panes.length-1:(i+(e.key==='ArrowRight'?1:-1)+panes.length)%panes.length;activate(next,true)})});
- activate(0,false);
-})();
-</script><script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-const supabase=createClient('https://hoisvaisfeptkdwmdlmg.supabase.co','sb_publishable_pA_qhdlvQ35sIdix1GEWfA_Vn-b5Pzi');
-const el=id=>document.getElementById(id);
-const profileViewsPane = el('ldv-pane-profile-views');
-const statsMonthFormat = new Intl.DateTimeFormat('sv-SE', {month:'long', year:'numeric', timeZone:'UTC'});
-const statsDayFormat = new Intl.DateTimeFormat('sv-SE', {dateStyle:'full', timeZone:'UTC'});
-const profileViewCompare = (a,b) => b.views-a.views || a.name.localeCompare(b.name,'sv');
-let profileViewsByDay = new Map();
-let profileViewsMonth = '';
-let selectedViewDay = '';
-let profileViewsRequest = 0;
+<dl class="rooms-stats" id="rooms-summary"></dl>
+<div id="rooms-list"></div></section><div id="room-overlay" class="profile-overlay hidden"><section id="room-editor" class="profile-panel compact-view admin-editor" role="dialog" aria-modal="true" aria-labelledby="room-editor-title"><button id="room-close" type="button" class="profile-close secondary" aria-label="Stäng">×</button><h2 id="room-editor-title">Redigera rum</h2><form id="room-form"><input type="hidden" id="room-person"><div class="room-grid"><label for="room-label">Rumsnummer<input id="room-label" placeholder="Exempel: 204" aria-describedby="room-members"></label><label for="room-mate">Rumskompis (valfritt)<select id="room-mate"><option value="">Ingen vald</option></select></label></div><p class="muted room-members" id="room-members" aria-live="polite"></p><div class="room-pair" id="room-pair-wrap" hidden><label><input type="checkbox" id="room-pair" checked> <span>Uppdatera även rumskompisen</span></label><p class="muted" id="room-pair-note"></p></div><p class="room-warning" id="room-warning" hidden>Fördelningen är publicerad. När du sparar döljs rumskamraterna för alla deltagare tills du publicerar igen.</p><div class="admin-card-actions"><button type="button" class="admin-action secondary" id="room-cancel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-cancel"/></svg><span>Avbryt</span></button><button type="submit" class="admin-action"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-save"/></svg><span>Spara</span></button></div></form></section></div></div>
+<button id="forgot" type="button">Glömt lösenord?</button></div></main>
 
-function selectProfileViewsDay(day) {
-  selectedViewDay = day;
-  for (const button of el('profile-views-calendar').querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button.dataset.day === day));
-  }
-  el('profile-views-date').textContent = day
-    ? statsDayFormat.format(new Date(day+'T00:00:00Z')) : 'Välj en dag';
-  const rows = profileViewsByDay.get(day) || [];
-  const items = [...rows].sort(profileViewCompare).map(row => {
-    const item = document.createElement('li');
-    item.textContent = row.name+': '+row.views;
-    return item;
-  });
-  if (day && !items.length) {
-    const item = document.createElement('li');
-    item.textContent = 'Inga registrerade öppningar.';
-    items.push(item);
-  }
-  el('profile-views-day-list').replaceChildren(...items);
-}
-
-function renderProfileViewsCalendar() {
-  const start = new Date(profileViewsMonth+'-01T00:00:00Z');
-  const [year,month] = [start.getUTCFullYear(),start.getUTCMonth()];
-  el('profile-views-month').textContent = statsMonthFormat.format(start);
-  const calendar = el('profile-views-calendar');
-  calendar.replaceChildren();
-  for (const label of ['Mån','Tis','Ons','Tor','Fre','Lör','Sön']) {
-    const heading = document.createElement('span');
-    heading.textContent = label;
-    calendar.append(heading);
-  }
-  for (let i=0; i<(start.getUTCDay()+6)%7; i++) calendar.append(document.createElement('span'));
-  for (let day=1; day<=new Date(Date.UTC(year,month+1,0)).getUTCDate(); day++) {
-    const key = profileViewsMonth+'-'+String(day).padStart(2,'0');
-    const views = (profileViewsByDay.get(key) || []).reduce((sum,row)=>sum+row.views,0);
-    const button = document.createElement('button');
-    const count = document.createElement('span');
-    count.textContent = String(views);
-    button.type = 'button';
-    button.dataset.day = key;
-    button.textContent = String(day);
-    button.setAttribute('aria-label', statsDayFormat.format(new Date(key+'T00:00:00Z'))+': '+views+' öppningar');
-    button.append(count);
-    button.addEventListener('click',()=>selectProfileViewsDay(key));
-    calendar.append(button);
-  }
-  selectProfileViewsDay(selectedViewDay.startsWith(profileViewsMonth+'-') ? selectedViewDay : '');
-}
-
-function moveProfileViewsMonth(offset) {
-  const date = new Date(profileViewsMonth+'-01T00:00:00Z');
-  date.setUTCMonth(date.getUTCMonth()+offset);
-  profileViewsMonth = date.toISOString().slice(0,7);
-  renderProfileViewsCalendar();
-}
-
-async function loadProfileViews() {
-  const request = ++profileViewsRequest;
-  const tripId = el('trip').value;
-  const status = el('profile-views-status');
-  const totalsList = el('profile-views-totals');
-  profileViewsByDay = new Map();
-  el('profile-views-prev').disabled = true;
-  el('profile-views-next').disabled = true;
-  el('profile-views-calendar').replaceChildren();
-  el('profile-views-month').textContent = '';
-  totalsList.replaceChildren();
-  selectProfileViewsDay('');
-  status.textContent = tripId ? 'Hämtar profilvisningar …' : 'Välj en resa för att se statistiken.';
-  if (!tripId) return;
-
-  const {data,error} = await supabase.rpc('ldv_admin_profile_views',{p_trip_id:tripId});
-  if (request !== profileViewsRequest) return;
-  if (error) {
-    status.textContent = 'Profilvisningarna kunde inte hämtas. Försök igen.';
-    return;
-  }
-  const totals = new Map();
-  for (const record of data || []) {
-    const row = {name:record.profile_name, views:Number(record.views)};
-    const total = totals.get(record.person_id) || {name:row.name,views:0};
-    total.views += row.views;
-    totals.set(record.person_id,total);
-    if (record.view_day) {
-      const day = profileViewsByDay.get(record.view_day) || [];
-      day.push(row);
-      profileViewsByDay.set(record.view_day,day);
-    }
-  }
-  for (const row of [...totals.values()].sort(profileViewCompare)) {
-    const entry = totalsList.insertRow();
-    entry.insertCell().textContent = row.name;
-    entry.insertCell().textContent = String(row.views);
-  }
-  status.textContent = profileViewsByDay.size
-    ? 'Visar öppningar med godkänt statistiksamtycke.'
-    : 'Inga profilöppningar har registrerats för resan ännu.';
-  const today = new Intl.DateTimeFormat('sv-SE',{dateStyle:'short',timeZone:'Europe/Stockholm'}).format(new Date());
-  selectedViewDay = [...profileViewsByDay.keys()].sort().at(-1) || today;
-  profileViewsMonth = selectedViewDay.slice(0,7);
-  el('profile-views-prev').disabled = false;
-  el('profile-views-next').disabled = false;
-  renderProfileViewsCalendar();
-}
-
-profileViewsPane.addEventListener('profile-views-open',loadProfileViews);
-el('profile-views-refresh').addEventListener('click',loadProfileViews);
-el('profile-views-prev').addEventListener('click',()=>moveProfileViewsMonth(-1));
-el('profile-views-next').addEventListener('click',()=>moveProfileViewsMonth(1));
-el('trip').addEventListener('change',()=>{if (!profileViewsPane.hidden) loadProfileViews()});
-
-async function refreshAdminCache(){if(window.__ldvAdminRefreshing)return;window.__ldvAdminRefreshing=true;try{if('serviceWorker' in navigator){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()))}if('caches' in window){const keys=await caches.keys();await Promise.all(keys.filter(k=>!k.startsWith('ldv-pod-audio-')).map(k=>caches.delete(k)))}}catch(e){console.warn('Admin cache refresh:',e)}finally{const u=new URL(location.href);u.searchParams.set('v',Date.now().toString());location.replace(u.href)}}
-const authLogo=document.getElementById('ldv-admin-auth-logo');authLogo.addEventListener('click',refreshAdminCache);authLogo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();refreshAdminCache()}});
-
-const say=(s,err=false)=>{el('message').textContent=s;el('message').className=err?'error':'success'};
-const ldvIsActiveParticipation=p=>!['cancelled','canceled','excluded','inactive','removed','withdrawn'].includes(String(p?.status||'').trim().toLowerCase());
-let current=null;let peopleCache=[];let selectedCache=new Set();let tripCounts=new Map();let genderCache=new Map();let genderLoadToken=0;let historyRequest=0;let roomCache=new Map();let adminNotes=new Map();
-async function load(){
- document.body.classList.add('ldv-admin-auth');
- el('panel').classList.add('hidden');
- const {data:{user},error:authError}=await supabase.auth.getUser();
- if(authError||!user){el('login').classList.remove('hidden');el('forgot').classList.remove('hidden');el('panel').classList.add('hidden');return}
- const {data:admin,error:adminError}=await supabase.rpc('ldv_is_admin');
- if(adminError||!admin){await supabase.auth.signOut();say('Kontot saknar administratörsbehörighet.',true);el('login').classList.remove('hidden');el('panel').classList.add('hidden');return}
- document.body.classList.remove('ldv-admin-auth');el('login').classList.add('hidden');el('forgot').classList.add('hidden');el('panel').classList.remove('hidden');el('who').textContent='Inloggad som '+user.email;
- const [{data:status,error:statusError},{data:trips,error:tripsError}]=await Promise.all([supabase.rpc('ldv_access_status'),supabase.rpc('ldv_admin_trips')]);
- if(statusError||tripsError){say('Kunde inte läsa status eller resor. Kontrollera att adminfunktionerna är installerade.',true);return}
- current=status?.[0]??null;el('state').textContent=current?.is_open?'Online':'Offline';el('access-toggle').checked=!!current?.is_open;
- el('trip').replaceChildren(new Option('Välj resa',''),...(trips??[]).map(t=>new Option(t.year+' – '+t.destination,String(t.id))));
- for(const id of ['copy-source','copy-target'])el(id).replaceChildren(new Option('Välj resa',''),...(trips??[]).map(t=>new Option(t.year+' – '+t.destination,String(t.id))));
- const today=new Date(),year=today.getFullYear(),midsummerDay=20+(6-new Date(year,5,20).getDay()+7)%7,targetYear=year+(today.getMonth()>5||(today.getMonth()===5&&today.getDate()>midsummerDay)?1:0);const upcoming=(trips??[]).filter(t=>Number(t.year)>=targetYear).sort((a,b)=>Number(a.year)-Number(b.year))[0];if(upcoming)el('trip').value=String(upcoming.id);else if((trips??[]).length)el('trip').value=String([...trips].sort((a,b)=>Number(b.year)-Number(a.year))[0].id);updateTripHeading();await loadPeople();
-}
-function updateTripHeading(){const option=el('trip').selectedOptions[0];const label=option?.textContent||'Välj resa';const flags={'Österrike':'🇦🇹','Italien':'🇮🇹','Frankrike':'🇫🇷','Schweiz':'🇨🇭','Andorra':'🇦🇩'};const d=label.toLowerCase();let flag=/st[.]? anton|sankt anton|obertauern|ischgl|mayrhofen|saalbach/.test(d)?'🇦🇹':/gressoney|sauze|canazei|cervinia|sestriere|ponte di legno|la thuile/.test(d)?'🇮🇹':/grandvalira|andorra/.test(d)?'🇦🇩':/les arcs|chamonix|serre chevalier|les menuires|alpe d.huez/.test(d)?'🇫🇷':/engelberg/.test(d)?'🇨🇭':'';el('selected-trip-title').textContent=label+(flag&&!label.includes(flag)?' '+flag:'')}
-
-// Export the selected trip from the already loaded, admin-authorized participant register.
-el('ldv-export-csv').addEventListener('click',()=>{
- const trip=el('trip').selectedOptions[0];
- if(!el('trip').value||!peopleCache.length){say('Välj en resa och vänta tills deltagarna har lästs in.',true);return}
- const columns=['person_id','förnamn','efternamn','smeknamn','e-post','telefon','presentation','tidigare_resor','vald_resa'];
- const rows=peopleCache.filter(p=>selectedCache.has(p.id)).map(p=>[p.id,p.first_name,p.last_name,p.nickname,p.email,p.phone,p.who_is_who,tripCounts.get(p.id)??'',trip?.textContent||'']);
- const safe=v=>{let x=String(v??'');if(/^[\s]*[=+@-]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
- const csv='\uFEFF'+[columns,...rows].map(row=>row.map(safe).join(';')).join('\r\n');
- const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download='LDV-'+(trip?.textContent||'resa').replace(/[^a-zA-Z0-9åäöÅÄÖ]+/g,'-')+'-deltagare.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
- say('Exporterade '+rows.length+' deltagare från '+trip.textContent+'.');
-});
-let copyPreview=null;
-for(const id of ['copy-source','copy-target'])el(id).addEventListener('change',()=>{copyPreview=null;el('copy-confirm').hidden=true;el('copy-result').textContent='';});
-el('copy-preview').addEventListener('click',async()=>{
- const source=Number(el('copy-source').value),target=Number(el('copy-target').value),out=el('copy-result');
- copyPreview=null;el('copy-confirm').hidden=true;
- if(!source||!target||source===target){out.textContent='Välj två olika resor.';return}
- const btn=el('copy-preview');btn.disabled=true;out.textContent='Kontrollerar resorna …';
- try{
-  const [a,b]=await Promise.all([supabase.rpc('ldv_admin_participants',{p_trip_id:source}),supabase.rpc('ldv_admin_participants',{p_trip_id:target})]);
-  if(a.error||b.error)throw Error(a.error?.message||b.error?.message);
-  const people=[...new Set((a.data||[]).filter(p=>ldvIsActiveParticipation(p)).map(p=>p.person_id).filter(Boolean))];
-  const existing=(b.data||[]).filter(p=>ldvIsActiveParticipation(p));
-  if(existing.length){out.textContent='Målresan har redan '+existing.length+' deltagare. Kopiering är spärrad för att undvika att skriva över en påbörjad lista.';return}
-  if(!people.length){out.textContent='Källresan har inga aktiva deltagare att kopiera.';return}
-  copyPreview={source,target,people};
-  out.textContent=people.length+' deltagare kan kopieras. Befintliga personprofiler återanvänds. Deltagarna läggs till som preliminära, utan rumsbokningar.';
-  el('copy-confirm').hidden=false;
- }catch(err){out.textContent='Kunde inte förhandsgranska: '+err.message}finally{btn.disabled=false}
-});
-el('copy-confirm').addEventListener('click',async()=>{
- const p=copyPreview,out=el('copy-result');if(!p||p.source!==Number(el('copy-source').value)||p.target!==Number(el('copy-target').value))return;
- if(!confirm('Kopiera '+p.people.length+' deltagare till målresan som preliminära? Detta går inte att ångra automatiskt.'))return;
- const btn=el('copy-confirm');btn.disabled=true;el('copy-preview').disabled=true;
- let done=0;
- try{
-  const {data:check,error}=await supabase.rpc('ldv_admin_participants',{p_trip_id:p.target});
-  if(error)throw Error(error.message);
-  if((check||[]).some(x=>ldvIsActiveParticipation(x)))throw Error('Målresan har fått deltagare sedan förhandsgranskningen. Avbryter.');
-  for(const personId of p.people){
-   const {error:e}=await supabase.rpc('ldv_admin_set_participation',{p_person_id:personId,p_trip_id:p.target,p_selected:true});
-   if(e)throw Error(e.message);done++;out.textContent='Kopierar '+done+' av '+p.people.length+' …';
-  }
-  out.textContent='Klart: '+done+' deltagare kopierade. Kontrollera deltagarstatus och målresan innan publicering.';
-  if(Number(el('trip').value)===p.target)await loadPeople();
- }catch(err){out.textContent='Stopp efter '+done+' av '+p.people.length+': '+err.message+'. Kontrollera målresan innan du försöker igen.'}
- finally{copyPreview=null;btn.hidden=true;btn.disabled=false;el('copy-preview').disabled=false}
-});
-async function changeTripParticipation(person,wanted){
-   const tripId=Number(el('trip').value);
-   const fullName=person.first_name+' '+person.last_name;
-   const tripName=el('trip').selectedOptions[0]?.textContent||'den valda resan';
-   if(!confirm(wanted?'Vill du lägga till '+fullName+' på '+tripName+'?':'Vill du ta bort '+fullName+' från '+tripName+'? Personen finns kvar i deltagarregistret.'))return false;
-   const feedback=el('profile-trip-feedback');feedback.textContent='Sparar ändringen …';say('Sparar deltagarstatus för '+fullName+' …');
-   let {error}=await supabase.rpc('ldv_admin_set_participation',{p_person_id:person.id,p_trip_id:tripId,p_selected:wanted});
-   // Vid FK-hinder: behåll rumsnamnen och gör kvarvarande rumskamrat ensam.
-   if(error&&!wanted&&(error.code==='23503'||/foreign key|room_assignments/i.test(error.message||''))){
-    const {data:rooms,error:roomsError}=await supabase.rpc('ldv_admin_rooms',{p_trip_id:tripId});
-    if(roomsError){error=roomsError;}
-    else{
-     const affected=(rooms||[]).filter(room=>room.person_id===person.id||room.roommate_person_id===person.id);
-     let roomError=null;
-     // Lossa först kvarvarande rumskamraters referenser till personen.
-     for(const room of affected.filter(room=>room.person_id!==person.id)){
-      const result=await supabase.rpc('ldv_admin_set_room',{p_trip_id:tripId,p_person_id:room.person_id,p_roommate_id:null,p_room_label:room.room_label||''});
-      if(result.error){roomError=result.error;break;}
-     }
-     if(!roomError){
-      const own=affected.find(room=>room.person_id===person.id);
-      if(own){
-       const result=await supabase.rpc('ldv_admin_set_room',{p_trip_id:tripId,p_person_id:person.id,p_roommate_id:null,p_room_label:own.room_label||''});
-       roomError=result.error;
-      }
-     }
-     if(roomError)error=roomError;
-     else{
-      const retry=await supabase.rpc('ldv_admin_set_participation',{p_person_id:person.id,p_trip_id:tripId,p_selected:false});
-      error=retry.error;
-     }
-     await loadRooms();
-    }
-   }
-   if(tripId!==Number(el('trip').value)){feedback.textContent='Resan har ändrats. Försök igen.';return false;}
-   if(!error){
-    const check=await supabase.rpc('ldv_admin_participants',{p_trip_id:tripId});
-    if(check.error)error=check.error;
-    else {
-     const stillSelected=(check.data||[]).some(p=>p.person_id===person.id&&ldvIsActiveParticipation(p));
-     if(stillSelected!==wanted)error={message:'Ändringen sparades inte i deltagarlistan. Kontrollera databasfunktionen ldv_admin_set_participation.'};
-    }
-   }
-   if(error){
-    feedback.textContent='Ändringen kunde inte sparas: '+error.message;
-    say('Ändringen för '+fullName+' sparades inte: '+error.message,true);
-    return false;
-   }else{
-    if(wanted)selectedCache.add(person.id);else selectedCache.delete(person.id);
-    await loadPeople();
-    if(selectedCache.has(person.id)!==wanted){feedback.textContent='Databasen visar fortfarande fel deltagarstatus. Ändringen är inte verifierad.';return false}
-    feedback.textContent=wanted?'Personen är tillagd på resan.':'Personen är borttagen från resan.';
-    say(feedback.textContent);
-    return true;
-   }
-}
-function renderPeople(){
- const list=el('people-list'),query=el('person-search').value.trim().toLocaleLowerCase('sv'),filter=document.querySelector('input[name="person-filter"]:checked')?.value||'selected';
- list.replaceChildren();
- const filtered=peopleCache.filter(p=>{const selected=selectedCache.has(p.id);return (filter==='all'||(filter==='selected'?selected:!selected))&&(p.first_name+' '+p.last_name).toLocaleLowerCase('sv').includes(query)});
- const selectedCounts=[...selectedCache].map(id=>tripCounts.get(id)).filter(n=>Number.isFinite(n));
- const rookies=selectedCounts.filter(n=>n===0).length;
- const genders=[...selectedCache].map(id=>genderCache.get(id));
- const women=genders.filter(g=>g==='kvinna').length,men=genders.filter(g=>g==='man').length,unknown=genders.filter(g=>g!=='kvinna'&&g!=='man').length;
- const summary=el('people-count');
- const total=document.createElement('span');total.className='ldv-summary-total';
- total.append(document.createTextNode('Deltagare: '),Object.assign(document.createElement('strong'),{textContent:String(selectedCache.size)}),document.createTextNode(' (tot. '+peopleCache.length+')'));
- const badges=document.createElement('span');badges.className='ldv-summary-badges';
- for(const [emoji,value,title] of [['🐣',rookies,'Rookies'],['👩',women,'Kvinnor'],['👨',men,'Män'],...(unknown?[['❓',unknown,'Ej angivet eller ej inläst']]:[])]){
-  const badge=document.createElement('span');badge.className='ldv-summary-badge';badge.title=title;badge.setAttribute('aria-label',title+': '+value);
-  badge.append(document.createTextNode(emoji+' '),Object.assign(document.createElement('strong'),{textContent:String(value)}));badges.append(badge);
- }
- summary.replaceChildren(total,badges);
- if(!filtered.length){list.textContent='Inga personer matchar filtret.';return}
- for(const person of filtered){
-  const label=document.createElement('label');label.className='person-row';
-  const cb=document.createElement('input');cb.type='checkbox';cb.checked=selectedCache.has(person.id);cb.setAttribute('aria-label','Deltar i vald resa: '+person.first_name+' '+person.last_name);
-  cb.onchange=async()=>{
-   const wanted=cb.checked;
-   cb.disabled=true;
-   try{
-    const success=await changeTripParticipation(person,wanted);
-    if(!success){cb.checked=!wanted;cb.disabled=false}
-   }catch(error){
-    cb.checked=!wanted;cb.disabled=false;
-    say('Kunde inte ändra deltagandet: '+error.message,true);
-   }
-  };
-  const avatar=document.createElement('img');avatar.className='avatar avatar-small';avatar.alt='';avatar.src=avatarFallback(person);loadAvatar(person.id,avatar);const name=document.createElement('span');name.className='ldv-person-name';name.textContent=person.first_name+' '+person.last_name+(tripCounts.get(person.id)===0?' 🐣':'');const noteText=String(adminNotes.get(person.id)||'').trim();const hasNote=noteText!==''&&!/^[\-–—]+$/.test(noteText);const note=hasNote?document.createElement('span'):null;if(note){note.className='ldv-person-note';note.title=noteText;note.innerHTML='<svg class="ldv-note-icon" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M16 3v5h5"/><path d="M8 13h8M8 17h5"/></svg>';note.append(document.createTextNode(noteText));}
-  const view=document.createElement('button');view.type='button';view.className='secondary edit-person';view.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/></svg>';view.title='Redigera '+person.first_name+' '+person.last_name;view.setAttribute('aria-label',view.title);view.onclick=()=>openProfile(person.id);label.append(cb,avatar,name);if(note)label.append(note);label.append(view);list.append(label);
-
- }
-}
-async function loadPeople(){
- const tripId=Number(el('trip').value),list=el('people-list');
- genderLoadToken++;list.replaceChildren();adminNotes=new Map();el('people-count').textContent='';peopleCache=[];selectedCache=new Set();tripCounts=new Map();
- if(!tripId){list.textContent='Välj en resa först.';return}
- list.textContent='Läser personregistret …';
- const [{data:people,error:e1},{data:participants,error:e2},{data:counts,error:e3}]=await Promise.all([supabase.rpc('ldv_admin_people'),supabase.rpc('ldv_admin_participants',{p_trip_id:tripId}),supabase.rpc('ldv_admin_trip_counts',{p_trip_id:tripId})]);
- if(tripId!==Number(el('trip').value))return;
- const {data:noteRows,error:notesError}=await supabase.from('ldv_admin_notes').select('person_id,note');if(!notesError)adminNotes=new Map((noteRows||[]).map(n=>[n.person_id,n.note||'']));else console.warn('Adminnoteringar kunde inte läsas. Kontrollera SQL-migrationen.',notesError);
- if(e1||e2){list.textContent='Kunde inte läsa deltagare. Kontrollera adminfunktionerna i Supabase.';return}
- if(!people?.length){list.textContent='Inga personer i registret ännu.';return}
- peopleCache=[...people].sort((a,b)=>(a.first_name+' '+a.last_name).localeCompare(b.first_name+' '+b.last_name,'sv'));
- selectedCache=new Set((participants??[]).filter(p=>ldvIsActiveParticipation(p)).map(p=>p.person_id));
- const genderToken=++genderLoadToken;
- const ids=[...selectedCache].filter(id=>!genderCache.has(id));
- (async()=>{let next=0;async function worker(){while(next<ids.length){const id=ids[next++];const {data,error}=await supabase.rpc('ldv_admin_person_gender',{p_person_id:id});if(genderToken!==genderLoadToken)return;genderCache.set(id,error?'':String(data||'').trim().toLocaleLowerCase('sv'));}}await Promise.all(Array.from({length:Math.min(6,ids.length)},()=>worker()));if(genderToken===genderLoadToken)renderPeople();})();
- if(!e3)tripCounts=new Map((counts??[]).map(c=>[c.person_id,Number(c.previous_trips)]));else say('Antal tidigare resor visas när migration 006 körts i Supabase.',true);
- renderPeople();await loadRooms();
-}
-async function loadRooms(){
- const tripId=Number(el('trip').value),list=el('rooms-list');list.replaceChildren();el('rooms-summary').textContent='';roomCache=new Map();closeRoom();
- if(!tripId)return;
- const {data,error}=await supabase.rpc('ldv_admin_rooms',{p_trip_id:tripId});
- if(tripId!==Number(el('trip').value))return;
- if(error){list.textContent='Kunde inte läsa rum. Kör migration 007 i Supabase först.';return}
- roomCache=new Map((data??[]).map(r=>[r.person_id,r]));
- const participants=peopleCache.filter(p=>selectedCache.has(p.id));
- const byId=new Map(participants.map(p=>[p.id,p]));
- const groups=new Map(),unassigned=[];
- for(const p of participants){
-  const room=roomCache.get(p.id),label=room?.room_label?.trim(),mate=room?.roommate_person_id;
-  if(!label&&!mate){unassigned.push(p);continue}
-  const key=label?'room:'+label.toLocaleLowerCase('sv'):'pair:'+([p.id,mate].filter(Boolean).sort().join(':'));
-  if(!groups.has(key))groups.set(key,{title:label?'Rum '+label:'Rum utan nummer',people:[]});
-  groups.get(key).people.push(p);
- }
- const sorted=[...groups.values()].sort((a,b)=>a.title.localeCompare(b.title,'sv',{numeric:true}));
- const assigned=participants.length-unassigned.length;
- el('rooms-summary').textContent=sorted.length+' rumsgrupper · '+assigned+' av '+participants.length+' deltagare placerade · '+unassigned.length+' utan placering.';
- function addPerson(parent,p){
-  const row=document.createElement('div');row.className='room-entry';
-  const avatar=document.createElement('img');avatar.className='avatar avatar-small room-avatar';avatar.alt='';avatar.loading='lazy';avatar.src=avatarFallback(p);loadAvatar(p.id,avatar);
-  const label=document.createElement('span');label.textContent=p.first_name+' '+p.last_name;
-  const mate=roomCache.get(p.id)?.roommate_person_id;
-  if(mate&&!byId.has(mate))label.textContent+=' · rumskompis saknas i deltagarlistan';
-  const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent='Ändra';btn.setAttribute('aria-label','Ändra rum för '+p.first_name+' '+p.last_name);btn.onclick=()=>editRoom(p.id);
-  row.append(avatar,label,btn);parent.append(row);
- }
- for(const group of sorted){
-  const section=document.createElement('section');section.className='room-group';
-  const title=document.createElement('h3');title.textContent=group.title+' ('+group.people.length+' personer)';
-  section.append(title);group.people.forEach(p=>addPerson(section,p));list.append(section);
- }
- if(unassigned.length){
-  const section=document.createElement('section');section.className='room-group';
-  const title=document.createElement('h3');title.textContent='Saknar rumsplacering ('+unassigned.length+')';
-  section.append(title);unassigned.forEach(p=>addPerson(section,p));list.append(section);
- }
- if(!participants.length)list.textContent='Inga deltagare markerade för den här resan.';
-}
-function editRoom(id){
- const p=peopleCache.find(x=>x.id===id);if(!p)return;
- el('room-person').value=id;el('room-editor-title').textContent='Rum för '+p.first_name+' '+p.last_name;
- el('room-label').value=roomCache.get(id)?.room_label??'';
- const mates=peopleCache.filter(x=>selectedCache.has(x.id)&&x.id!==id);
- el('room-mate').replaceChildren(new Option('Ingen vald',''),...mates.map(x=>new Option(x.first_name+' '+x.last_name,x.id)));
- el('room-mate').value=roomCache.get(id)?.roommate_person_id??'';
- el('room-overlay').classList.remove('hidden');document.body.classList.add('profile-modal-open');el('room-label').focus();
-}
-function closeRoom(){el('room-overlay').classList.add('hidden');document.body.classList.remove('profile-modal-open')}
-el('room-cancel').onclick=closeRoom;el('room-close').onclick=closeRoom;
-el('room-overlay').addEventListener('click',e=>{if(e.target===el('room-overlay'))closeRoom()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('room-overlay').classList.contains('hidden'))closeRoom()});
-el('room-form').addEventListener('submit',async e=>{
- e.preventDefault();const btn=el('room-form').querySelector('[type=submit]');btn.disabled=true;
- const {error}=await supabase.rpc('ldv_admin_set_room',{p_trip_id:Number(el('trip').value),p_person_id:el('room-person').value,p_roommate_id:el('room-mate').value||null,p_room_label:el('room-label').value.trim()});
- btn.disabled=false;if(error){say('Kunde inte spara rummet: '+error.message,true);return}
- closeRoom();say('Rumsfördelningen är sparad.');await loadRooms();
-});
-let viewRequest=0,viewPersonId=null;
-function closeView(){viewRequest++;el('view-overlay').classList.add('hidden');if(el('profile-overlay').classList.contains('hidden'))document.body.classList.remove('profile-modal-open')}
-el('view-close').onclick=closeView;el('view-done').onclick=closeView;
-el('view-overlay').addEventListener('click',e=>{if(e.target===el('view-overlay'))closeView()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('view-overlay').classList.contains('hidden'))closeView()});
-el('view-edit').onclick=()=>{const id=viewPersonId;closeView();if(id)openProfile(id)};
-
-const avatarFallback=p=>{const initials=((p.first_name||'?').slice(0,1)+(p.last_name||'').slice(0,1)).toUpperCase();return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#dce7f6"/><text x="60" y="75" font-size="43" font-family="Arial" font-weight="bold" text-anchor="middle" fill="#35568c">'+initials+'</text></svg>')};
-// Begränsa parallella bildhämtningar och återanvänd signerade länkar under sessionen.
-// Bildhämtning: max fem parallella jobb, återanvänd länkar och undvik upprepade 404-anrop.
-const avatarQueue=[];let avatarActive=0;const avatarLimit=5;
-const avatarUrlCache=new Map();
-const avatarPending=new Map();
-function scheduleAvatar(task){
- return new Promise((resolve,reject)=>{avatarQueue.push({task,resolve,reject});drainAvatarQueue()});
-}
-function drainAvatarQueue(){
- while(avatarActive<avatarLimit&&avatarQueue.length){
-  const job=avatarQueue.shift();avatarActive++;
-  Promise.resolve().then(job.task).then(job.resolve,job.reject).finally(()=>{avatarActive--;drainAvatarQueue()});
- }
-}
-const avatarPause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function resolveAvatarUrl(id){
- const cached=avatarUrlCache.get(id);
- if(cached&&cached.expires>Date.now())return cached.url;
- if(avatarPending.has(id))return avatarPending.get(id);
- const pending=scheduleAvatar(async()=>{
-  const storage=supabase.storage.from('ldv-avatars');
-  let transientFailure=false;
-  for(const path of [id+'/avatar',id+'/avatar-full']){
-   for(let attempt=0;attempt<2;attempt++){
-    try{
-     const {data,error}=await storage.createSignedUrl(path,3600);
-     if(error){
-      const status=Number(error.statusCode||error.status||0);
-      const missing=status===404||error.code==='NoSuchKey'||error.error==='not_found';
-      if(missing)break;
-      transientFailure=true;
-      if(attempt===0){await avatarPause(400);continue}
-      break;
-     }
-     if(!data?.signedUrl)break;
-     const loaded=await new Promise(resolve=>{
-      const test=new Image();test.onload=()=>resolve(true);test.onerror=()=>resolve(false);test.src=data.signedUrl;
-     });
-     if(loaded){
-      avatarUrlCache.set(id,{url:data.signedUrl,expires:Date.now()+50*60*1000});
-      return data.signedUrl;
-     }
-     transientFailure=true;
-    }catch(error){transientFailure=true;console.warn('Tillfälligt fel vid profilbild',id,error)}
-    if(attempt===0)await avatarPause(400);
-   }
-  }
-  if(!transientFailure)avatarUrlCache.set(id,{url:null,expires:Date.now()+10*60*1000});
-  return null;
- });
- avatarPending.set(id,pending);
- try{return await pending}finally{avatarPending.delete(id)}
-}
-async function loadAvatar(id,img){
- const fallback=img.src;
- await Promise.resolve();
- if(!img.isConnected)return;
- const url=await resolveAvatarUrl(id);
- if(img.isConnected)img.src=url||fallback;
-}
-function setAdminPhotoMode(editing){
- el('admin-photo-editor').hidden=!editing;
- el('admin-photo-edit-actions').hidden=!editing;
- el('admin-photo-pick').hidden=editing;
- el('admin-photo-current').hidden=editing;
- el('admin-photo-intro').hidden=editing;
- el('admin-photo-default-actions').hidden=editing;
- el('avatar-upload').hidden=!editing;
-}
-el('admin-photo-edit-cancel').onclick=()=>{adminPhotoRequest++;setAdminPhotoMode(false);adminPhotoImage=null;adminPhotoFile=null;el('avatar-file').value='';adminPhotoStatus('');};
-const adminPhotoEditor=el('admin-photo-editor'),adminPhotoCanvas=el('admin-photo-canvas'),adminPhotoZoom=el('admin-photo-zoom');let adminPhotoImage=null,adminPhotoFile=null,adminPhotoURL=null,adminPhotoScale=1,adminPhotoX=0,adminPhotoY=0,adminPhotoRequest=0;const adminPhotoDialog=el('admin-photo-dialog');function adminPhotoStatus(message){el('admin-photo-status').textContent=message}function closeAdminPhoto(){adminPhotoRequest++;adminPhotoDialog.close();setAdminPhotoMode(false);el('avatar-file').value='';adminPhotoImage=null;adminPhotoFile=null;if(adminPhotoURL){URL.revokeObjectURL(adminPhotoURL);adminPhotoURL=null}}el('admin-photo-close').onclick=closeAdminPhoto;el('admin-photo-cancel').onclick=closeAdminPhoto;adminPhotoDialog.addEventListener('cancel',e=>{e.preventDefault();closeAdminPhoto()});el('admin-photo-open').onclick=()=>{if(!el('profile-id').value)return;adminPhotoStatus('');el('avatar-file').value='';setAdminPhotoMode(false);adminPhotoImage=null;adminPhotoFile=null;el('admin-photo-current').src=el('profile-avatar').src;adminPhotoDialog.showModal()};
-function drawAdminPhoto(){if(!adminPhotoImage)return;const ctx=adminPhotoCanvas.getContext('2d'),size=adminPhotoCanvas.width,base=Math.max(size/adminPhotoImage.naturalWidth,size/adminPhotoImage.naturalHeight),w=adminPhotoImage.naturalWidth*base*adminPhotoScale,h=adminPhotoImage.naturalHeight*base*adminPhotoScale;adminPhotoX=Math.max((size-w)/2,Math.min((w-size)/2,adminPhotoX));adminPhotoY=Math.max((size-h)/2,Math.min((h-size)/2,adminPhotoY));ctx.clearRect(0,0,size,size);ctx.drawImage(adminPhotoImage,(size-w)/2+adminPhotoX,(size-h)/2+adminPhotoY,w,h)}
-function openAdminPhoto(src,file=null){const token=++adminPhotoRequest;const img=new Image();img.onload=()=>{if(!adminPhotoDialog.open||token!==adminPhotoRequest)return;adminPhotoImage=img;adminPhotoFile=file;adminPhotoScale=1;adminPhotoX=adminPhotoY=0;adminPhotoZoom.value='1';setAdminPhotoMode(true);drawAdminPhoto()};img.onerror=()=>adminPhotoStatus('Kunde inte läsa bilden.');img.src=src}
-el('avatar-file').addEventListener('change',()=>{adminPhotoRequest++;const file=el('avatar-file').files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880){adminPhotoStatus('Välj JPG, PNG eller WebP under 5 MB.');return}if(adminPhotoURL)URL.revokeObjectURL(adminPhotoURL);adminPhotoURL=URL.createObjectURL(file);openAdminPhoto(adminPhotoURL,file)});
-el('admin-photo-adjust').onclick=async()=>{
- const id=el('profile-id').value;if(!id)return;const token=++adminPhotoRequest;
- adminPhotoStatus('Läser befintlig bild …');
- const storage=supabase.storage.from('ldv-avatars');
- const result=await storage.createSignedUrl(id+'/avatar-full',3600);
- if(!adminPhotoDialog.open||token!==adminPhotoRequest)return;
- if(result.error||!result.data?.signedUrl){adminPhotoStatus('Originalbilden saknas. Välj en ny bild för att kunna ändra utsnitt.');return}
- try{
-  const response=await fetch(result.data.signedUrl);
-  if(!response.ok)throw new Error('Bilden kunde inte hämtas.');
-  const blob=await response.blob();
-  if(!adminPhotoDialog.open||token!==adminPhotoRequest)return;
-  if(adminPhotoURL)URL.revokeObjectURL(adminPhotoURL);
-  adminPhotoURL=URL.createObjectURL(blob);
-  openAdminPhoto(adminPhotoURL,null);
-  adminPhotoStatus('');
- }catch(error){adminPhotoStatus('Kunde inte läsa originalbilden. Välj en ny bild.')}
-};
-adminPhotoZoom.addEventListener('input',()=>{adminPhotoScale=Number(adminPhotoZoom.value);drawAdminPhoto()});el('admin-photo-reset').onclick=()=>{adminPhotoScale=1;adminPhotoX=adminPhotoY=0;adminPhotoZoom.value='1';drawAdminPhoto()};
-let adminDrag=null;adminPhotoCanvas.addEventListener('pointerdown',e=>{if(!adminPhotoImage)return;adminDrag={x:e.clientX,y:e.clientY,ox:adminPhotoX,oy:adminPhotoY};adminPhotoCanvas.setPointerCapture(e.pointerId)});adminPhotoCanvas.addEventListener('pointermove',e=>{if(!adminDrag)return;const ratio=adminPhotoCanvas.width/adminPhotoCanvas.getBoundingClientRect().width;adminPhotoX=adminDrag.ox+(e.clientX-adminDrag.x)*ratio;adminPhotoY=adminDrag.oy+(e.clientY-adminDrag.y)*ratio;drawAdminPhoto()});for(const event of ['pointerup','pointercancel','lostpointercapture'])adminPhotoCanvas.addEventListener(event,()=>adminDrag=null);
-async function uploadAvatar(){
- const id=el('profile-id').value,file=adminPhotoFile;
- if(!id||!adminPhotoImage){adminPhotoStatus('Välj en ny bild eller justera utsnittet först.');return}
- const btn=el('avatar-upload'),storage=supabase.storage.from('ldv-avatars');btn.disabled=true;
- adminPhotoStatus('Sparar profilbild …');
- try{
-  if(file){const original=await storage.upload(id+'/avatar-full',file,{upsert:true,contentType:file.type||'image/jpeg',cacheControl:'60'});if(original.error)throw original.error}
-  const blob=await new Promise(resolve=>adminPhotoCanvas.toBlob(resolve,'image/jpeg',.9));
-  if(!blob)throw new Error('Kunde inte skapa bildutsnitt.');
-  const cropped=await storage.upload(id+'/avatar',blob,{upsert:true,contentType:'image/jpeg',cacheControl:'60'});
-  if(cropped.error)throw cropped.error;
-  avatarUrlCache.delete(id);
-  const {data}=await storage.createSignedUrl(id+'/avatar',3600);
-  if(data?.signedUrl)el('profile-avatar').src=data.signedUrl+'&ldv_refresh='+Date.now();
-  closeAdminPhoto();say('Profilbilden är sparad.');renderPeople();
- }catch(error){adminPhotoStatus('Kunde inte spara bilden: '+error.message)}
- finally{btn.disabled=false}
-}
-async function removeAvatar(){
- const id=el('profile-id').value;
- if(!id||!confirm('Ta bort profilbilden? Både original och utsnitt raderas.'))return;
- const {error}=await supabase.storage.from('ldv-avatars').remove([id+'/avatar',id+'/avatar-full']);
- if(error){adminPhotoStatus('Kunde inte ta bort bilden: '+error.message);return}
- avatarUrlCache.delete(id);
- const p=peopleCache.find(x=>x.id===id);
- el('profile-avatar').src=avatarFallback(p||{});
- closeAdminPhoto();say('Profilbilden borttagen.');renderPeople();
-}
-el('avatar-upload').onclick=uploadAvatar;el('avatar-remove').onclick=removeAvatar;
-async function viewPerson(id){
- const request=++viewRequest;viewPersonId=id;
- el('view-overlay').classList.remove('hidden');document.body.classList.add('profile-modal-open');
- el('view-title').textContent='Läser person …';el('view-content').textContent='Hämtar uppgifter …';
- const {data,error}=await supabase.rpc('ldv_admin_person_profile',{p_person_id:id});
- if(request!==viewRequest)return;
- if(error||!data?.[0]){el('view-title').textContent='Kunde inte visa person';el('view-content').textContent=error?.message??'Personen hittades inte.';return}
- const p=data[0];
- const rookie=tripCounts.get(id)===0;
- const nickname=String(p.nickname||'').trim();
- el('view-title').textContent=p.first_name+(nickname?' ”'+nickname+'”':'')+' '+p.last_name;
- const photo=document.createElement('img');photo.className='ldv-view-photo';photo.alt='Profilbild för '+p.first_name;photo.src=avatarFallback(p);
- el('view-avatar').replaceChildren(photo);(async()=>{const storage=supabase.storage.from('ldv-avatars');let result=await storage.createSignedUrl(id+'/avatar-full',3600);if(result.error||!result.data?.signedUrl)result=await storage.createSignedUrl(id+'/avatar',3600);if(!result.error&&result.data?.signedUrl&&photo.isConnected)photo.src=result.data.signedUrl})();
- const dl=document.createElement('dl');
- const add=(label,value)=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=String(value??'').trim()||'–';dl.append(dt,dd)};
- const {data:gender}=await supabase.rpc('ldv_admin_person_gender',{p_person_id:p.id});
- if(request!==viewRequest)return;
- const g=String(gender||'').toLocaleLowerCase('sv');
- el('view-title').textContent+=(g==='kvinna'?' 👩':g==='man'?' 👨':'')+(rookie?' 🐣':'');
- add('E-post',p.email);add('Telefon',p.phone);
- el('view-content').replaceChildren(dl);el('view-close').focus();
-}
-async function openProfile(id){
- const request=++historyRequest;
- el('participants-section').open=true;const panel=el('profile-overlay');panel.classList.remove('hidden');document.body.classList.add('profile-modal-open');el('profile-title').textContent='Läser personprofil …';
- const {data,error}=await supabase.rpc('ldv_admin_person_profile',{p_person_id:id});
- if(error){say('Kunde inte läsa profilen. Kör migration 004 i Supabase först: '+error.message,true);panel.classList.add('hidden');return}
- if(request!==historyRequest)return;const p=data?.[0];if(!p){say('Personen kunde inte hittas.',true);panel.classList.add('hidden');return}
- el('profile-id').value=p.id;el('profile-admin-note').value=adminNotes.get(p.id)||'';el('profile-trip-feedback').textContent='';el('profile-trip-remove').hidden=!selectedCache.has(p.id);el('profile-trip-add').hidden=selectedCache.has(p.id);el('avatar-file').value='';adminPhotoEditor.hidden=true;el('avatar-upload').hidden=true;adminPhotoImage=null;adminPhotoFile=null;el('profile-avatar').src=avatarFallback(p);loadAvatar(id,el('profile-avatar'));el('profile-title').textContent=p.first_name+' '+p.last_name;await loadHistory(p.id);
- for(const [field,key] of Object.entries({first:'first_name',last:'last_name',nickname:'nickname',email:'email',phone:'phone',bio:'who_is_who',helmet:'helmet_color',jacket:'jacket_color',pants:'pants_color'}))el('profile-'+field).value=p[key]??'';
- const {data:genderData,error:genderError}=await supabase.rpc('ldv_admin_person_gender',{p_person_id:p.id});el('profile-gender').value=genderError?'':(genderData||'');el('profile-gender').disabled=!!genderError;if(genderError)say('Könsfältet kräver att SQL-migrationen aktiveras.',true);el('profile-close').focus();
-}
-function destinationFlag(destination){const d=String(destination||'').toLocaleLowerCase('sv');if(/🇦🇩|🇦🇹|🇫🇷|🇮🇹|🇨🇭|🇪🇸/.test(d))return '';if(/grandvalira|andorra|pas de la casa/.test(d))return ' 🇦🇩';if(/st[.]? anton|sankt anton|obertauern|ischgl|mayrhofen|saalbach|sölden/.test(d))return ' 🇦🇹';if(/gressoney|sauze d|canazei|cervinia|sestriere|ponte di legno|la thuile/.test(d))return ' 🇮🇹';if(/les arcs|serre chevalier|chamonix|les menuires|alpe d.huez/.test(d))return ' 🇫🇷';if(/engelberg|verbier|zermatt/.test(d))return ' 🇨🇭';return ''}
-async function loadHistory(id){
- const request=++historyRequest,list=el('history-list');list.textContent='Läser resehistorik …';el('history-summary').textContent='';el('history-feedback').textContent='';
- const {data,error}=await supabase.rpc('ldv_admin_person_history',{p_person_id:id});
- if(request!==historyRequest||el('profile-id').value!==id)return;
- if(error){list.textContent='Kunde inte läsa historiken. Kör migration 005 i Supabase. '+error.message;return}
- const history=data??[];list.replaceChildren();
- const summary=()=>{const count=history.filter(t=>t.participated).length;el('history-summary').textContent=count+' tidigare resor'+(count===0?' · Rookie':'');};
- summary();
- if(!history.length){list.textContent='Inga tidigare resor registrerade.';return}
- for(const trip of history){
-  const label=document.createElement('label');label.className='history-row';
-  const cb=document.createElement('input');cb.type='checkbox';cb.checked=trip.participated;
-  const name=document.createElement('span');name.textContent=trip.year+' – '+trip.destination+destinationFlag(trip.destination);
-  label.append(cb,name);list.append(label);
-  cb.onchange=async()=>{
-   const wanted=cb.checked;cb.disabled=true;
-   const feedback=el('history-feedback');feedback.textContent='Sparar '+trip.year+' …';feedback.className='history-feedback';
-   try{
-    const {error}=await supabase.rpc('ldv_admin_set_person_history',{p_person_id:id,p_trip_id:trip.trip_id,p_participated:wanted});
-    if(error)throw error;
-    // Läs tillbaka från databasen så att kryssrutan aldrig visar ett osparat värde.
-    const {data:verified,error:verifyError}=await supabase.rpc('ldv_admin_person_history',{p_person_id:id});
-    if(verifyError)throw verifyError;
-    const saved=(verified||[]).find(t=>String(t.trip_id)===String(trip.trip_id));
-    if(!saved||Boolean(saved.participated)!==wanted)throw new Error('Databasen bekräftade inte ändringen. Kontrollera att resehistoriken får uppdateras.');
-    trip.participated=wanted;cb.checked=wanted;summary();
-    tripCounts.set(id,history.filter(t=>t.participated&&t.year<Number(el('trip').selectedOptions[0]?.textContent?.slice(0,4))).length);
-    renderPeople();feedback.textContent=trip.year+' är '+(wanted?'markerad som deltagit.':'avmarkerad.') ;
-   }catch(error){
-    cb.checked=!wanted;
-    feedback.textContent='Kunde inte spara '+trip.year+': '+(error.message||'Okänt fel')+'. Ändringen har återställts.';
-    feedback.className='history-feedback error';
-    window.alert('Kunde inte spara resehistoriken för '+trip.year+'.\n\n'+(error.message||'Okänt fel')+'\n\nÄndringen har återställts.');
-    console.error('LDV resehistorik', {personId:id,tripId:trip.trip_id,wanted,error});
-   }finally{cb.disabled=false}
-  };
- }
-}
-async function changeProfileTrip(wanted){
- const id=el('profile-id').value,p=peopleCache.find(x=>x.id===id);
- if(!p){el('profile-trip-feedback').textContent='Personen hittades inte i deltagarregistret.';return}
- const remove=el('profile-trip-remove'),add=el('profile-trip-add');
- remove.disabled=add.disabled=true;
- try{
-  const success=await changeTripParticipation(p,wanted);
-  if(success){remove.hidden=!wanted;add.hidden=wanted}
- }catch(error){el('profile-trip-feedback').textContent='Oväntat fel: '+error.message}
- finally{remove.disabled=add.disabled=false}
-}
-el('profile-trip-remove').onclick=()=>changeProfileTrip(false);
-el('profile-trip-add').onclick=()=>changeProfileTrip(true);
-el('profile-delete').onclick=async()=>{
- const id=el('profile-id').value,p=peopleCache.find(x=>x.id===id);if(!p)return;
- const name=p.first_name+' '+p.last_name;
- if(!confirm('Radera '+name+' permanent? Alla deltaganden, tidigare resor och rumsplaceringar för personen tas bort. Detta går inte att ångra.'))return;
- const typed=prompt('Skriv RADERA för att bekräfta att '+name+' ska tas bort permanent.');
- if(typed!=='RADERA')return;
- const btn=el('profile-delete');btn.disabled=true;
- const {error}=await supabase.rpc('ldv_admin_delete_person',{p_person_id:id});btn.disabled=false;
- if(error){say('Kunde inte radera personen: '+error.message,true);return}
- historyRequest++;closeProfile();say(name+' har raderats.');await loadPeople();
-};
-function closeProfile(){historyRequest++;el('profile-overlay').classList.add('hidden');document.body.classList.remove('profile-modal-open');}
-el('profile-close').onclick=closeProfile;
-el('profile-overlay').addEventListener('click',e=>{if(e.target===el('profile-overlay'))closeProfile()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('profile-overlay').classList.contains('hidden'))closeProfile()});
-el('profile-cancel').onclick=()=>{historyRequest++;el('profile-panel').classList.add('hidden')};
-el('profile-form').addEventListener('submit',async e=>{
- e.preventDefault();const form=el('profile-form'),btn=form.querySelector('[type=submit]');btn.disabled=true;
- const params={p_person_id:el('profile-id').value};
- for(const [field,key] of Object.entries({first:'first_name',last:'last_name',nickname:'nickname',email:'email',phone:'phone',bio:'who_is_who',helmet:'helmet_color',jacket:'jacket_color',pants:'pants_color'}))params['p_'+key]=el('profile-'+field).value.trim();
- const {data:existingProfile,error:existingError}=await supabase.rpc('ldv_admin_person_profile',{p_person_id:params.p_person_id});
- if(existingError||!existingProfile?.[0]){btn.disabled=false;say('Kunde inte läsa befintliga allergiuppgifter. Profilen sparades inte.',true);return}
- params.p_allergies=existingProfile[0].allergies??'';
- const {error}=await supabase.rpc('ldv_admin_update_person',params);btn.disabled=false;
- if(error){say('Kunde inte spara profilen: '+error.message,true);return}
- if(!el('profile-gender').disabled){const {error:genderError}=await supabase.rpc('ldv_admin_set_person_gender',{p_person_id:params.p_person_id,p_gender:el('profile-gender').value||null});if(genderError){say('Profilen sparades, men kön kunde inte sparas: '+genderError.message,true);return}}
- const noteValue=el('profile-admin-note').value.trim();const {error:noteError}=await supabase.from('ldv_admin_notes').upsert({person_id:params.p_person_id,note:noteValue},{onConflict:'person_id'});if(noteError){say('Profilen sparades, men adminnoteringen kunde inte sparas: '+noteError.message,true);return}
- closeProfile();say('Personprofilen är sparad.');await loadPeople();
-});
-el('person-search').addEventListener('input',renderPeople);
-document.querySelectorAll('input[name="person-filter"]').forEach(radio=>radio.addEventListener('change',renderPeople));
-
-el('trip').addEventListener('change',()=>{updateTripHeading();loadPeople()});
-for(const section of document.querySelectorAll('#participants-section,#rooms-section'))section.addEventListener('toggle',()=>{if(section.open){for(const other of document.querySelectorAll('#participants-section,#rooms-section'))if(other!==section)other.open=false}});
-el('add-person').addEventListener('submit',async e=>{
- e.preventDefault();
- const first=el('first').value.trim(),last=el('last').value.trim();
- if(!first||!last)return;
- const {data,error}=await supabase.rpc('ldv_admin_add_person',{p_first_name:first,p_last_name:last,p_email:el('person-email').value.trim()||null,p_phone:el('person-phone').value.trim()||null});
- if(error){say('Kunde inte lägga till personen: '+error.message,true);return}
- el('add-person').reset();say('Personen är skapad. Du kan nu välja personen på fliken Deltagare.');await loadPeople();
-});
-el('forgot').onclick=()=>{el('recovery-email').value=el('email').value.trim();el('login').classList.add('hidden');el('forgot').classList.add('hidden');el('recovery-request').classList.remove('hidden');el('ldv-admin-auth-heading').textContent='Återställ lösenord';say('');el('recovery-email').focus()};
-el('recovery-back').onclick=()=>{el('recovery-request').classList.add('hidden');el('login').classList.remove('hidden');el('forgot').classList.remove('hidden');el('ldv-admin-auth-heading').textContent='Admin';say('')};
-el('recovery-request').addEventListener('submit',async e=>{e.preventDefault();const email=el('recovery-email').value.trim();if(!email)return;const btn=el('recovery-request').querySelector('button[type=submit]');btn.disabled=true;try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://ldv.nu/admin.html'});say(error?'Kunde inte skicka återställningsmejl: '+error.message:'Om adressen finns skickas ett mejl med en återställningslänk.',!!error)}finally{btn.disabled=false}});
-supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){el('login').classList.add('hidden');el('forgot').classList.add('hidden');el('panel').classList.add('hidden');el('recovery-request').classList.add('hidden');el('ldv-admin-auth-heading').textContent='Välj nytt lösenord';el('reset').classList.remove('hidden');say('Ange ett nytt lösenord.')}});
-el('reset').addEventListener('submit',async e=>{e.preventDefault();const password=el('newpassword').value;const {error}=await supabase.auth.updateUser({password});if(error){say('Kunde inte uppdatera lösenordet: '+error.message,true);return}el('reset').classList.add('hidden');el('forgot').classList.remove('hidden');el('newpassword').value='';say('Lösenordet är ändrat.');await load()});
-el('login').addEventListener('submit',async e=>{e.preventDefault();say('');const {error}=await supabase.auth.signInWithPassword({email:el('email').value,password:el('password').value});if(error){say('Inloggningen misslyckades. Kontrollera e-post och lösenord.',true);return}el('password').value='';await load()});
-async function change(open){
- const id=Number(el('trip').value);if(open&&!id){say('Välj aktuell resa först.',true);return}
- if(!confirm(open?'Öppna deltagarappen för vald resa?':'Lås deltagarappen för alla deltagare?'))return;
- el('access-toggle').disabled=true;
- const {error}=await supabase.rpc('ldv_set_access',{p_is_open:open,p_trip_id:id||null});
- el('access-toggle').disabled=false;
- if(error){say('Ändringen misslyckades: '+error.message,true);return}
- say(open?'Appen är öppnad.':'Appen är låst.');await load()
-}
-el('access-toggle').addEventListener('change',async e=>{const wanted=e.target.checked;e.target.checked=!wanted;await change(wanted)});
-el('logout').onclick=async()=>{await supabase.auth.signOut();say('Utloggad.');await load()};
-
-
-const dupNorm=s=>String(s||'').normalize('NFKC').trim().replace(/\\s+/g,' ').toLocaleLowerCase('sv');
-const dupEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-el('duplicates-scan').addEventListener('click',async()=>{
- const target=el('duplicates-result');target.textContent='Söker i personregistret …';el('duplicates-scan').disabled=true;
- try{
-  const {data,error}=await supabase.rpc('ldv_admin_people');if(error)throw error;
-  const byName=new Map();for(const p of data||[]){const name=dupNorm(p.first_name+' '+p.last_name);byName.set(name,[...(byName.get(name)||[]),p])}
-  const groups=[...byName.values()].filter(g=>g.length>1).sort((a,b)=>(a[0].last_name||'').localeCompare(b[0].last_name||'','sv'));
-  target.replaceChildren();const heading=document.createElement('p');heading.textContent=(data||[]).length+' registerposter. '+groups.length+' namn med flera poster. Klicka på en grupp för att jämföra personuppgifter och resehistorik.';target.append(heading);
-  if(!groups.length)return;
-  for(const group of groups){const details=document.createElement('details');details.style.margin='12px 0';const summary=document.createElement('summary');summary.style.cursor='pointer';summary.style.fontWeight='700';summary.textContent=group[0].first_name+' '+group[0].last_name+' ('+group.length+' poster)';details.append(summary);
-   const content=document.createElement('div');content.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0';details.append(content);target.append(details);
-   let loaded=false;details.addEventListener('toggle',async()=>{if(!details.open||loaded)return;loaded=true;for(const p of group){const card=document.createElement('div');card.style.cssText='border:1px solid #d5e1f0;border-radius:10px;padding:12px;overflow-wrap:anywhere';card.textContent='Läser profil …';content.append(card);const [{data:profile,error:e1},{data:history,error:e2}]=await Promise.all([supabase.rpc('ldv_admin_person_profile',{p_person_id:p.id}),supabase.rpc('ldv_admin_person_history',{p_person_id:p.id})]);const person=profile?.[0]||p;card.replaceChildren();const title=document.createElement('strong');title.textContent=person.first_name+' '+person.last_name;card.append(title);const dl=document.createElement('dl');for(const [label,value] of [['ID',p.id],['E-post',person.email],['Telefon',person.phone],['Smeknamn',person.nickname],['Presentation',person.who_is_who],['Hjälm',person.helmet_color],['Jacka',person.jacket_color],['Byxor',person.pants_color],['Resehistorik',e2?'Kunde inte läsa':(history||[]).filter(t=>t.participated).map(t=>t.year+' '+t.destination+destinationFlag(t.destination)).join(', ')||'Ingen registrerad']]){const dt=document.createElement('dt');dt.style.fontWeight='700';dt.textContent=label;const dd=document.createElement('dd');dd.style.margin='0 0 6px';dd.textContent=String(value??'')||'–';dl.append(dt,dd)}card.append(dl);if(e1){const err=document.createElement('p');err.textContent='Profilfel: '+e1.message;card.append(err)}const btn=document.createElement('button');btn.type='button';btn.textContent='Öppna personprofil';btn.addEventListener('click',()=>openProfile(p.id));card.append(btn)} });
-  }
- }catch(err){target.textContent='Kunde inte granska registret: '+err.message}finally{el('duplicates-scan').disabled=false}
-});
-let csvImportRows=[];
-function parseLDVCsv(source){
- const rows=[];let row=[],field='',quoted=false;
- source=source.replace(/^\uFEFF/,'');
- for(let i=0;i<source.length;i++){const c=source[i];if(quoted){if(c==='"'&&source[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}else if(c==='"')quoted=true;else if(c===','){row.push(field);field=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&source[i+1]==='\n')i++;row.push(field);if(row.some(x=>x.trim()))rows.push(row);row=[];field=''}else field+=c}
- row.push(field);if(row.some(x=>x.trim()))rows.push(row);
- const headers=rows.shift()?.map(x=>x.trim())||[];
- return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]||'').trim()])));
-}
-const normalizeLDVName=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('sv');
-el('csv-import').addEventListener('change',async e=>{
- csvImportRows=[];el('csv-run').disabled=true;el('csv-check').disabled=true;el('csv-history-results').replaceChildren();const output=el('csv-preview');output.textContent='';
- const file=e.target.files?.[0];if(!file)return;
- try{
-  const rows=parseLDVCsv(await file.text());
-  if(!rows.length||!rows.every(r=>r.trip_year==='2027'&&/anton/i.test(r.destination||'')&&r.name&&/^\d+$/.test(r.ldv_resor)))throw Error('Filen måste innehålla namn, LDV-resor och St. Anton 2027 på varje rad.');
-  const trip=el('trip').selectedOptions[0]?.textContent||'';
-  if(!/^2027\b/.test(trip))throw Error('Välj resan 2027 i menyn först.');
-  const {data:people,error}=await supabase.rpc('ldv_admin_people');
-  if(error)throw error;
-  const names=new Map();
-  for(const p of people||[]){const key=normalizeLDVName(p.first_name+' '+p.last_name);names.set(key,[...(names.get(key)||[]),p])}
-  const corrections={'ingrid christiansen':'ingrid christensson'};
-  const seen=new Set(),problems=[];
-  const duplicateNames=[...names.entries()].filter(([k,v])=>v.length>1).map(([k,v])=>v.map(p=>p.first_name+' '+p.last_name).join(' / ')+' ('+v.length+' poster)');
-  csvImportRows=rows.map(r=>{const key=normalizeLDVName(r.name),lookup=corrections[key]||key,compact=v=>v.replace(/[^a-zåäö]/g,''),matches=names.get(lookup)||[...names.entries()].filter(([name])=>compact(name)===compact(lookup)).flatMap(([,items])=>items),resolved=resolved.length?matches:(people||[]).filter(p=>{const first=compact(normalizeLDVName(p.first_name)),last=compact(normalizeLDVName(p.last_name));if(key==='helena lindström')return first==='helena'&&last==='lindström';if(key==='stina byström')return first==='stina'&&last==='byström';if(key==='marie louise hernquist')return last==='hernquist'&&(first==='marielouise'||first==='marielouiselouise');return false});if(seen.has(key))problems.push('Dubblett: '+r.name);seen.add(key);if(resolved.length!==1){const near=(people||[]).filter(p=>normalizeLDVName(p.last_name)===normalizeLDVName(r.name.split(/\\s+/).slice(-1).join(' '))||normalizeLDVName(p.first_name+' '+p.last_name).includes(key.split(' ')[0])).slice(0,5).map(p=>p.first_name+' '+p.last_name);problems.push((resolved.length>1?'Flera registerposter ('+resolved.length+'): ':'Saknas som exakt namn: ')+r.name+(near.length?' (möjliga träffar: '+near.join(', ')+')':''))}return {...r,person:resolved.length===1?resolved[0]:null}});
-  const rookie=rows.filter(r=>Number(r.ldv_resor)===0).length;
-  output.textContent=rows.length+' deltagare, '+rookie+' rookies (LDV-resor = 0). '+(problems.length?'Import blockerad: '+problems.join('; '):'Alla namn matchade. Resehistoriken behöver kontrolleras separat.')+(duplicateNames.length?' Dubblettnamn i hela registret: '+duplicateNames.join('; '):'');
-  el('csv-run').disabled=problems.length>0||rows.length!==80||rookie!==24;
-  el('csv-check').disabled=problems.length>0||rows.length!==80||rookie!==24;
- }catch(err){output.textContent='Kunde inte förbereda import: '+err.message}
-});
-el('csv-check').addEventListener('click',async()=>{
- const btn=el('csv-check'),out=el('csv-history-results');out.replaceChildren();
- if(csvImportRows.length!==80||csvImportRows.some(r=>!r.person)){out.textContent='Ladda upp och kontrollera importfilen först.';return}
- const tripId=Number(el('trip').value);if(!tripId){out.textContent='Välj resa först.';return}
- btn.disabled=true;out.textContent='Jämför resehistorik …';
- try{
-  const {data,error}=await supabase.rpc('ldv_admin_trip_counts',{p_trip_id:tripId});if(error)throw error;
-  const counts=new Map((data||[]).map(x=>[String(x.person_id),Number(x.previous_trips)]));
-  const differences=csvImportRows.map(r=>({name:r.name,expected:Number(r.ldv_resor),actual:counts.get(String(r.person.id))??0,id:r.person.id})).filter(r=>r.expected!==r.actual);
-  out.replaceChildren();const summary=document.createElement('p');summary.style.fontWeight='700';summary.textContent='Kontrollerat 80 deltagare. '+(80-differences.length)+' stämmer, '+differences.length+' avvikelser. '+csvImportRows.filter(r=>Number(r.ldv_resor)===0).length+' rookies enligt CSV.';out.append(summary);
-  if(differences.length){const note=document.createElement('p');note.textContent='Ingen resehistorik har ändrats. Granska vilka tidigare år som ska registreras på respektive person.';out.append(note);const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse;font-size:.9rem';const head=document.createElement('tr');for(const name of ['Person','CSV: tidigare resor','Supabase: tidigare resor','Åtgärd']){const th=document.createElement('th');th.textContent=name;th.style.cssText='text-align:left;padding:7px;border-bottom:1px solid #ccd8e9';head.append(th)}table.append(head);for(const r of differences){const tr=document.createElement('tr');for(const value of [r.name,r.expected,r.actual]){const td=document.createElement('td');td.textContent=String(value);td.style.cssText='padding:7px;border-bottom:1px solid #e4eaf2';tr.append(td)}const td=document.createElement('td');const link=document.createElement('button');link.type='button';link.className='secondary';link.style.cssText='padding:6px;margin:0';link.textContent='Visa historik';link.addEventListener('click',()=>openProfile(r.id));td.append(link);tr.append(td);table.append(tr)}out.append(table)}else{const p=document.createElement('p');p.textContent='Alla 80 har samma antal tidigare resor som i CSV. Kontrollera ändå att rätt år är registrerade.';out.append(p)}
- }catch(err){out.textContent='Kunde inte jämföra resehistoriken: '+err.message}finally{btn.disabled=false}
-});
-el('csv-run').addEventListener('click',async()=>{
- const tripId=Number(el('trip').value);if(!tripId||csvImportRows.length!==80)return;
- if(!confirm('Importera 80 deltagare till St. Anton 2027? Profiler och deltagande uppdateras. Tidigare resehistorik ändras inte.'))return;
- el('csv-run').disabled=true;const out=el('csv-preview');let done=0;
- for(const r of csvImportRows){
-  const {data:currentProfile,error:readError}=await supabase.rpc('ldv_admin_person_profile',{p_person_id:r.person.id});
-  if(readError||!currentProfile?.[0]){out.textContent='Stopp efter '+done+' personer. Kunde inte läsa befintlig profil för '+r.name+': '+(readError?.message||'saknas');return}
-  const currentPerson=currentProfile[0];
-  const keep=(field,value)=>value?.trim()?value.trim():String(currentPerson[field]??'');
-  const params={p_person_id:r.person.id,p_first_name:r.name==='Stina Byström'?'Stina':/^marie[ -]+louise hernquist$/i.test(r.name)?'Marie-Louise':currentPerson.first_name,p_last_name:r.name==='Helena Lindström'?'Lindström':currentPerson.last_name,p_nickname:keep('nickname',r.nickname),p_email:keep('email',r.email),p_phone:keep('phone',r.phone),p_who_is_who:keep('who_is_who',r.presentation),p_helmet_color:keep('helmet_color',r.helmet),p_jacket_color:keep('jacket_color',r.jacket),p_pants_color:keep('pants_color',r.pants),p_allergies:keep('allergies',r.allergies)};
-  const {error:profileError}=await supabase.rpc('ldv_admin_update_person',params);
-  if(profileError){out.textContent='Stopp efter '+done+' personer. Profilfel för '+r.name+': '+profileError.message;return}
-  const {error:participationError}=await supabase.rpc('ldv_admin_set_participation',{p_person_id:r.person.id,p_trip_id:tripId,p_selected:true});
-  if(participationError){out.textContent='Stopp efter '+done+' personer. Deltagandefel för '+r.name+': '+participationError.message;return}
-  done++;out.textContent='Importerar '+done+' av 80 …';
- }
- out.textContent='80 deltagare importerade. Kontrollera resehistoriken separat: rookie-status beräknas från tidigare registrerade resor.';
- await loadPeople();
-});
-load();
-</script><script src="./ldv-buttons.js?v=373"></script><script src="./ldv-pull-refresh.js?v=373"></script><style>
-/* LDV admin: content-sized, left-aligned floating menu */
-#ldv-admin-menu-sheet:not([hidden]){width:max-content!important;max-width:calc(100vw - 24px)!important;min-width:0!important;align-items:stretch!important;left:auto!important;right:12px!important}
-#ldv-admin-menu-sheet a,#ldv-admin-menu-sheet button{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;text-align:left!important;white-space:nowrap!important;width:100%!important}
-#ldv-admin-menu-sheet a span,#ldv-admin-menu-sheet button span{text-align:left!important;flex:0 0 auto!important}
-</style>
-<script>/* v3.87: try Messenger app on mobile, otherwise use web link */
-(function(){
- const link=document.getElementById('ldv-admin-messenger-link');
- if(!link)return;
- link.addEventListener('click',function(event){
-  if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;
-  event.preventDefault();
-  const fallback=link.href;
-  const appUrl='fb-messenger://group-thread/1690635464370920';
-  let leftPage=false;
-  const markHidden=()=>{if(document.visibilityState==='hidden')leftPage=true};
-  document.addEventListener('visibilitychange',markHidden);
-  window.location.href=appUrl;
-  window.setTimeout(()=>{
-   document.removeEventListener('visibilitychange',markHidden);
-   if(!leftPage&&document.visibilityState==='visible')window.location.href=fallback;
-  },1400);
- });
-})();
-</script></body></html>
+<dialog id="admin-about-dialog" class="admin-editor admin-about" aria-labelledby="admin-about-title"><h2 id="admin-about-title">Om admin</h2><dl class="admin-about-facts"><dt>Version</dt><dd id="admin-about-version"></dd><dt>Miljö</dt><dd id="admin-about-env"></dd><dt>Inloggad som</dt><dd id="admin-about-user"></dd><dt>Vald resa</dt><dd id="admin-about-trip"></dd></dl><p>Frågor eller fel i admin? Skriv till reseledningen i Messenger och ange versionen ovan.</p><div class="admin-card-actions"><a class="btn admin-action secondary" href="https://www.facebook.com/messages/t/1690635464370920" target="_blank" rel="noopener noreferrer" data-messenger><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-preview"/></svg><span>Öppna Messenger</span></a><button type="button" class="admin-action" id="admin-about-close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#admin-icon-cancel"/></svg><span>Stäng</span></button></div></dialog>
+<script src="./js/admin-tabs.js?v=3.222"></script><script type="module" src="./js/admin.mjs?v=3.222"></script><script src="./ldv-buttons.js?v=373"></script><script src="./ldv-pull-refresh.js?v=373"></script>
+<script src="./js/admin-messenger.js?v=3.218"></script></body></html>
