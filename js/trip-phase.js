@@ -1,0 +1,10 @@
+(function(){
+const dates={4:{start:'2027-01-30',end:'2027-02-06'}};
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function phase(d,t){return !d?'unknown':t<d.start?'before':t>d.end?'after':'during'}
+function link(host,label,page){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>window.show(page);host.append(b)}
+function facebook(host){const a=document.createElement('a');a.href='https://www.facebook.com/groups/ldv27';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Facebookgruppen';host.append(a)}
+window.ldvApplyPhase=function(){const p=phase(dates[window.ldvActiveTripId],today());const root=document.documentElement;if(root.dataset.ldvPhase===p)return;root.dataset.ldvPhase=p;const box=document.getElementById('ldv-phase-intro'),actions=document.getElementById('ldv-phase-actions');if(!box)return;actions.replaceChildren();box.hidden=p==='during'||p==='unknown';if(p==='before'){box.querySelector('h2').textContent='Snart ses vi i Alperna';box.querySelector('p').textContent='Förbered dig inför resan och lär känna dina medresenärer.';link(actions,'Resinformation','resinfo');link(actions,'The Zoo','deltagare');link(actions,'LDV-podden','podden')}if(p==='after'){box.querySelector('h2').textContent='Tack för en härlig vecka!';box.querySelector('p').textContent='Fortsätt gemenskapen i Facebookgruppen.';facebook(actions);const room=document.getElementById('my-roommates');room.hidden=true;room.querySelector('div').replaceChildren()}};
+window.ldvClosedPhase=function(title,msg){if(today()>'2027-02-06'){title.textContent='Tack för resan!';msg.textContent='Vi ses i Facebookgruppen.';if(!msg.parentNode.querySelector('[data-ldv-closed-facebook]')){const host=document.createElement('p');host.dataset.ldvClosedFacebook='';facebook(host);msg.after(host)}}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window.ldvActiveTripId)window.ldvApplyPhase()});setInterval(()=>{if(window.ldvActiveTripId)window.ldvApplyPhase()},30000);
+})();
